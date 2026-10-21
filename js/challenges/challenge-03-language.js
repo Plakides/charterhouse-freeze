@@ -5,10 +5,6 @@
   const STORAGE_PREFIX = "charterhouseFreeze.v2.secretMessage.";
   const TAKE_PATTERN = Object.freeze([2, 4, 1, 3, 5, 2]);
 
-  function ordinal(value) {
-    return ({1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th"})[Number(value)] || String(value);
-  }
-
   const cards = Object.freeze([
     Object.freeze({
       id: "book",
@@ -283,7 +279,7 @@
                 </div>
 
                 <span class="secret-take">
-                  <span>TAKE</span><b>${ordinal(take)}</b><span>LETTER</span>
+                  TAKE LETTER <b>${take}</b>
                 </span>
 
               </button>
@@ -292,10 +288,10 @@
 
           <div class="secret-extraction-console is-manual">
             <div>
-              <span>FINAL EXTRACTION</span>
+              <span>FINAL DECODER INSTRUCTION</span>
               <strong>
-                Read positions 1 → 6. Take the indicated letter from each card.
-                Join the six letters to reveal the hidden word.
+                When the six cards are in order, take the shown letter from each card.
+                The website will not reveal the word.
               </strong>
             </div>
 
@@ -593,7 +589,7 @@
     eyebrow: "LANGUAGE · LOGIC · EXTRACTION",
     duration: "6–8 min",
     intro:
-      "Rebuild the final multilingual transmission before the frozen network loses it completely.",
+      "The translation relay froze mid-transmission. Six security cards have been scrambled across three intercepted messages.",
     brief:
       "Decode only the words you need, reconstruct the card order, then manually take the specified letter from each card and type the hidden six-letter message.",
     submission: {

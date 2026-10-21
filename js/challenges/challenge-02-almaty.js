@@ -2,7 +2,7 @@
   "use strict";
 
   const challengeId = 2;
-  const routeStoragePrefix = "charterhouseFreeze.v2.almatyRoute.10B2e.";
+  const routeStoragePrefix = "charterhouseFreeze.v2.almatyRoute.";
 
   const locations = Object.freeze([
     Object.freeze({
@@ -80,14 +80,14 @@
       name: "Kok Tobe",
       short: "Kok Tobe",
       image: "assets/challenge-2/kok-tobe.png",
-      x: 81, y: 68
+      x: 81, y: 72
     }),
     Object.freeze({
       id: "medeu",
       name: "Medeu",
       short: "Medeu",
       image: "assets/challenge-2/medeu.png",
-      x: 81, y: 91
+      x: 81, y: 87
     })
   ]);
 
@@ -148,7 +148,7 @@
   }
 
   function loadState(teamId) {
-    const fallback = { route: [], verified: false };
+    const fallback = { route: ["abai"], verified: false };
 
     try {
       const raw = localStorage.getItem(keyFor(teamId));
@@ -157,7 +157,11 @@
       const parsed = JSON.parse(raw);
       const route = Array.isArray(parsed?.route)
         ? parsed.route.filter(id => byId.has(id))
-        : [];
+        : ["abai"];
+
+      if (!route.length || route[0] !== "abai") {
+        route.unshift("abai");
+      }
 
       return {
         route: route.slice(0, 20),
@@ -285,7 +289,7 @@
           <div class="almaty-route-console">
             <div class="almaty-route-title">
               <span>YOUR ROUTE</span>
-              <strong data-route-count>0 stops</strong>
+              <strong data-route-count>1 stop</strong>
             </div>
             <div class="almaty-route-strip" data-route-strip></div>
           </div>
@@ -323,7 +327,7 @@
           </div>
 
           <p class="almaty-route-message" data-route-message role="status" aria-live="polite">
-            Start with Step 1: click Abai Square.
+            Abai Square is already selected as your starting point.
           </p>
 
           <div class="almaty-build-note">
@@ -417,8 +421,8 @@
           : "";
       });
 
-      undoButton.disabled = state.verified || state.route.length === 0;
-      clearButton.disabled = state.verified || state.route.length === 0;
+      undoButton.disabled = state.verified || state.route.length <= 1;
+      clearButton.disabled = state.verified || state.route.length <= 1;
 
       saveState(teamId, state);
       renderPenalty();
@@ -448,11 +452,11 @@
       }
 
       checkButton.disabled = true;
-      checkButton.textContent = `Locked · ${seconds}s`;
+      checkButton.textContent = `Try again in ${seconds}s`;
       message.classList.remove("is-success");
       message.classList.add("is-penalty");
       message.textContent =
-        `SECURITY LOCKOUT · Wrong route. Check your work. Try again in ${seconds} seconds.`;
+        `Route rejected · ${seconds}-second penalty. You can edit the route while you wait.`;
 
       penaltyTimer = setInterval(() => {
         const next = cooldown.remainingSeconds(teamId, challengeId);
@@ -463,13 +467,13 @@
           checkButton.textContent = "Check route";
           message.classList.remove("is-penalty");
           message.textContent =
-            "SECURITY UNLOCKED · Review the route, then check again.";
+            "Penalty complete. Review the route, then check again.";
           return;
         }
 
-        checkButton.textContent = `Locked · ${next}s`;
+        checkButton.textContent = `Try again in ${next}s`;
         message.textContent =
-          `SECURITY LOCKOUT · Wrong route. Check your work. Try again in ${next} seconds.`;
+          `Route rejected · ${next}-second penalty. You can edit the route while you wait.`;
       }, 250);
     }
 
@@ -479,11 +483,6 @@
 
         const id = button.dataset.landmark;
         if (!byId.has(id)) return;
-
-        button.classList.remove("is-just-clicked");
-        void button.offsetWidth;
-        button.classList.add("is-just-clicked");
-        window.setTimeout(() => button.classList.remove("is-just-clicked"), 360);
 
         if (state.route.length >= 20) {
           message.textContent =
@@ -500,7 +499,7 @@
     });
 
     undoButton.addEventListener("click", () => {
-      if (state.verified || state.route.length === 0) return;
+      if (state.verified || state.route.length <= 1) return;
 
       const removed = state.route.pop();
       message.classList.remove("is-success", "is-penalty");
@@ -512,10 +511,10 @@
     clearButton.addEventListener("click", () => {
       if (state.verified) return;
 
-      state.route = [];
+      state.route = ["abai"];
       message.classList.remove("is-success", "is-penalty");
       message.textContent =
-        "Route cleared. Start again by clicking Abai Square.";
+        "Route cleared. Abai Square remains as the starting point.";
       renderRoute();
     });
 
@@ -527,15 +526,10 @@
         return;
       }
 
-      if (!state.route.length) {
+      if (state.route.length < 2) {
         message.classList.remove("is-success", "is-penalty");
-        message.textContent = "Click Abai Square to begin the route.";
-        return;
-      }
-
-      if (state.route[0] !== "abai") {
-        message.classList.remove("is-success", "is-penalty");
-        message.textContent = "Step 1 starts at Abai Square. Clear or undo, then begin there.";
+        message.textContent =
+          "Build your route by clicking landmarks before checking it.";
         return;
       }
 
@@ -592,7 +586,7 @@
       getRoute: () => [...state.route],
       routeMatches: route => routeMatches(route),
       reset: () => {
-        state.route = [];
+        state.route = ["abai"];
         state.verified = false;
         cooldown?.clear(teamId, challengeId);
         saveState(teamId, state);
@@ -608,7 +602,7 @@
     eyebrow: "MAP & DIRECTIONS",
     duration: "7–9 min",
     intro:
-      "Restore the emergency route through frozen Almaty and reach Medeu safely.",
+      "Mission Control has one safe route through frozen Almaty. Follow every direction carefully — one wrong turn sends you back to the map.",
     brief:
       "Start at Abai Square, build the complete route by clicking landmarks, then ask Mission Control to check it.",
     submission: {

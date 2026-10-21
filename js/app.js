@@ -34,7 +34,6 @@
   const registrationSubmit = registrationForm.querySelector('button[type="submit"]');
 
   const teamName = document.getElementById("teamName");
-  const revealHouseShield = document.getElementById("revealHouseShield");
   const summaryHouse = document.getElementById("summaryHouse");
   const summaryMembers = document.getElementById("summaryMembers");
   const startMissionButton = document.getElementById("startMissionButton");
@@ -64,8 +63,6 @@
 
   const finalRouteCard = document.getElementById("finalRouteCard");
   const proceedToVaultButton = document.getElementById("proceedToVaultButton");
-  const boardCentreButton = document.getElementById("boardCentreButton");
-  const boardCentreAction = document.getElementById("boardCentreAction");
   const vaultRouteOverlay = document.getElementById("vaultRouteOverlay");
 
   const vaultBackButton = document.getElementById("vaultBackButton");
@@ -86,16 +83,12 @@
   const challengeHouse = document.getElementById("challengeHouse");
   const challengeTimer = document.getElementById("challengeTimer");
   const challengeNumberLabel = document.getElementById("challengeNumberLabel");
-  const challengeHeaderIcon = document.getElementById("challengeHeaderIcon");
   const challengeEyebrow = document.getElementById("challengeEyebrow");
   const challengeTitle = document.getElementById("challengeTitle");
   const challengeIntro = document.getElementById("challengeIntro");
   const challengeDuration = document.getElementById("challengeDuration");
   const challengeContent = document.getElementById("challengeContent");
   const challengeAnswerForm = document.getElementById("challengeAnswerForm");
-  const challengeAnswerHome = challengeAnswerForm.parentElement;
-  const challengeAnswerMarker = document.createComment("challenge-answer-home");
-  challengeAnswerHome.insertBefore(challengeAnswerMarker, challengeAnswerForm);
   const challengeAnswerLabel = document.getElementById("challengeAnswerLabel");
   const challengeAnswerHelp = document.getElementById("challengeAnswerHelp");
   const challengeAnswerInput = document.getElementById("challengeAnswerInput");
@@ -105,21 +98,10 @@
   const challengeProgress = document.getElementById("challengeProgress");
   const challengeStatus = document.getElementById("challengeStatus");
   const challengeStatusText = document.getElementById("challengeStatusText");
-  const challengeStory = document.getElementById("challengeStory");
-  const challengeTask = document.getElementById("challengeTask");
-  const missionStoryState = document.getElementById("missionStoryState");
-  const missionStoryText = document.getElementById("missionStoryText");
   const challengeFieldKitButton = document.getElementById("challengeFieldKitButton");
   const challengeStatusCard = challengeStatus?.closest(
     ".challenge-status-card, .challenge-mini-status"
   ) || null;
-  const sealRecoveryOverlay = document.getElementById("sealRecoveryOverlay");
-  const sealRecoveryIcon = document.getElementById("sealRecoveryIcon");
-  const sealRecoveryBadge = document.getElementById("sealRecoveryBadge");
-  const sealRecoveryName = document.getElementById("sealRecoveryName");
-  const sealRecoveryNumber = document.getElementById("sealRecoveryNumber");
-  const sealRecoveryCopy = document.getElementById("sealRecoveryCopy");
-  const sealRecoveryReturn = document.getElementById("sealRecoveryReturn");
 
   const challengeRegistry = window.FREEZE_CHALLENGES;
 
@@ -138,11 +120,11 @@
   };
 
   const bulletinLines = [
-    "School heating is still locked.",
-    "Recover more seals to unlock the heating controls.",
-    "Each recovered seal clears one frozen section of the school.",
-    "The Emergency Vault opens after all eight seals are recovered.",
-    "The snow leopard still denies involvement."
+    "Indoor temperature: increasingly character-building.",
+    "Science Department requests that nobody lick the windows.",
+    "Heating status: emotionally unavailable.",
+    "Emergency blankets remain disappointingly theoretical.",
+    "The snow leopard continues to deny involvement."
   ];
 
   const sealDefinitions = Object.freeze({
@@ -156,43 +138,7 @@
     8: Object.freeze({ symbol: "compass", number: 3, label: "Compass" })
   });
 
-
-  const challengeNarratives = Object.freeze({
-    1: Object.freeze({
-      story: "The first heating-control key was taken from the emergency locker. Four students were nearby. One of them has it.",
-      task: "Use all four clues. Eliminate students who cannot have the key. Submit the only student left."
-    }),
-    2: Object.freeze({
-      story: "The emergency control signal has been rerouted through frozen Almaty. Only one safe route reaches Medeu.",
-      task: "Follow the directions in order. Click each landmark when you arrive, then check the complete route."
-    }),
-    3: Object.freeze({
-      story: "The heating system sent one final multilingual security message before the network froze. Its six cards were scrambled.",
-      task: "Translate the clues → put the six cards in order → take the correct letter from each card."
-    }),
-    4: Object.freeze({
-      story: "A paper telegram was recovered from the locked heating-control room. Its message is hidden with a Caesar cipher.",
-      task: "Open the Security Tool Kit, decode the telegram and enter the password hidden in the message."
-    }),
-    5: Object.freeze({
-      story: "The heating-control technician hid the next seal inside today's timetable. Only one timetable satisfies every rule.",
-      task: "Use all five rules to arrange the subjects. Then submit the subject in Period 3."
-    }),
-    6: Object.freeze({
-      story: "Four emergency circuits have frozen independently. Each circuit produces one digit of the defrost code.",
-      task: "Solve A, B, C and D. Enter the four digits in that order."
-    }),
-    7: Object.freeze({
-      story: "The frozen school archive has locked one security seal behind a Charterhouse and Almaty crossword.",
-      task: "Complete the connected crossword. Then read the six frozen cells A → F to reveal the security word."
-    }),
-    8: Object.freeze({
-      story: "Security cameras caught the snow leopard beside the control desk. The recording only stays visible for 30 seconds.",
-      task: "Split the observation work: numbers, objects, words and positions. Use the memory answers to build the vault code."
-    })
-  });
-
-  let shownMembers = 4;
+  let shownMembers = 2;
   let currentSession = null;
   let currentTeam = null;
   let timerInterval = null;
@@ -201,7 +147,6 @@
   let syncInFlight = false;
   let dashboardVisible = false;
   let currentChallengeId = null;
-  let pendingSealPreviousTeam = null;
   let challengeSubmitInFlight = false;
   let challengeCooldownInterval = null;
   let challengeHistoryPushed = false;
@@ -280,13 +225,8 @@
   }
 
   function updateMemberControls() {
-    shownMembers = 4;
-    memberCount.textContent =
-      "Teams can have 2–4 students. Leave Student 3 or 4 blank if not needed.";
-    addMemberButton.hidden = true;
-    document.querySelectorAll(".optional-member").forEach(field => {
-      field.classList.remove("is-hidden");
-    });
+    memberCount.textContent = `${shownMembers} of 4 spaces shown`;
+    addMemberButton.hidden = shownMembers >= 4;
   }
 
   function cleanName(value) {
@@ -361,9 +301,6 @@
     teamName.classList.add("is-revealing");
 
     summaryHouse.textContent = team.houseName || houseNames[team.house] || team.house;
-    if (revealHouseShield && houseAssets[team.house]) {
-      revealHouseShield.src = houseAssets[team.house];
-    }
 
     const count = Array.isArray(team.students)
       ? team.students.length
@@ -561,11 +498,10 @@
 
     switch (symbol) {
       case "snow-leopard":
-        createSvgCircle(svg, 13, 16, 4.2, false);
-        createSvgCircle(svg, 24, 11, 4.6, false);
-        createSvgCircle(svg, 35, 16, 4.2, false);
-        createSvgCircle(svg, 39, 27, 3.9, false);
-        createSvgPath(svg, "M24 20c-7 0-13 6-13 13 0 5 4 8 9 8 3 0 5-2 7-2s4 2 7 2c5 0 9-3 9-8 0-7-6-13-13-13h-6z", false);
+        createSvgPath(svg, "M24 9c6 0 11 3 13 9 1 5-1 11-5 15-3 2-5 4-8 5-3-1-5-3-8-5-4-4-6-10-5-15 2-6 7-9 13-9z", false);
+        createSvgCircle(svg, 19, 23, 1.3, true);
+        createSvgCircle(svg, 29, 23, 1.3, true);
+        createSvgPath(svg, "M20 29c2 2 6 2 8 0M17 16l-4-5M31 16l4-5", false);
         break;
       case "mountain":
         createSvgPath(svg, "M7 35 18 15l8 10 5-8 10 18H7zm11 0 8-12m5 12 4-8", false);
@@ -601,58 +537,19 @@
     return svg;
   }
 
-  function buildSealMedallion(seal, challengeId, className = "seal-medallion") {
-    const medallion = document.createElement("div");
-    medallion.className = className;
-    medallion.dataset.challengeId = String(challengeId);
-
-    const icon = document.createElement("span");
-    icon.className = "seal-medallion-icon";
-    icon.appendChild(createSealIcon(seal.symbol));
-
-    const badge = document.createElement("span");
-    badge.className = "seal-medallion-number";
-    badge.textContent = String(seal.number);
-
-    medallion.append(icon, badge);
-    return medallion;
-  }
-
-  function renderVictorySeals() {
-    const orbit = document.querySelector(".victory-seal-orbit");
-    if (!orbit) return;
-
-    orbit.querySelectorAll(".victory-seal").forEach((node, index) => {
-      const challengeId = index + 1;
-      const seal = sealDefinitions[challengeId];
-      if (!seal) return;
-      node.innerHTML = "";
-      node.appendChild(buildSealMedallion(seal, challengeId, "victory-seal-medallion"));
-    });
-  }
-
   function setFinalSceneThawed(thawed) {
-    const isThawed = Boolean(thawed);
-    freezeBoard.classList.toggle("is-thawed", isThawed);
+    freezeBoard.classList.toggle("is-thawed", Boolean(thawed));
 
     const labelSpan = freezeBoard.querySelector(".centre-window-label span");
     const labelStrong = freezeBoard.querySelector(".centre-window-label strong");
-    const labelSmall = freezeBoard.querySelector(".centre-window-label small");
-
-    if (boardCentreButton) {
-      boardCentreButton.disabled = true;
-      boardCentreButton.classList.remove("is-vault-ready");
-      boardCentreButton.setAttribute("aria-label", "Emergency control core");
-    }
-    if (boardCentreAction) boardCentreAction.hidden = true;
 
     if (labelSpan && labelStrong) {
-      if (isThawed) {
-        labelSpan.textContent = "CHARTERHOUSE SYSTEM";
-        labelStrong.textContent = "RESTORED";
-        if (labelSmall) labelSmall.textContent = "HEATING ONLINE · 19°C";
+      if (thawed) {
+        labelSpan.textContent = "SCHOOL STATUS";
+        labelStrong.textContent = "UNFROZEN";
       } else {
-        labelSpan.textContent = "EMERGENCY CONTROL CORE";
+        labelSpan.textContent = "CONTROL CORE";
+        labelStrong.textContent = "VISIBLE";
       }
     }
   }
@@ -665,38 +562,10 @@
 
     const labelSpan = freezeBoard.querySelector(".centre-window-label span");
     const labelStrong = freezeBoard.querySelector(".centre-window-label strong");
-    const labelSmall = freezeBoard.querySelector(".centre-window-label small");
-
-    if (boardCentreButton) {
-      boardCentreButton.disabled = !show;
-      boardCentreButton.classList.toggle("is-vault-ready", show);
-      boardCentreButton.setAttribute("aria-label", show ? "Open the Emergency Vault" : "Emergency control core");
-    }
-    if (boardCentreAction) boardCentreAction.hidden = !show;
 
     if (show && labelSpan && labelStrong) {
       labelSpan.textContent = "FINAL VAULT";
-      labelStrong.textContent = "ACCESS READY";
-      if (labelSmall) labelSmall.textContent = "8/8 SEALS · OPEN THE VAULT";
-    }
-  }
-
-  function updateControlCoreProgress(team) {
-    if (!freezeBoard || !team || team.finished || Number(team.completedCount) >= 8) {
-      if (boardCentreButton && (!team || !team.finished)) boardCentreButton.disabled = true;
-      if (boardCentreAction && (!team || !team.finished)) boardCentreAction.hidden = true;
-      return;
-    }
-    const completed = Math.max(0, Math.min(8, Number(team.completedCount) || 0));
-    const labelSpan = freezeBoard.querySelector(".centre-window-label span");
-    const labelStrong = freezeBoard.querySelector(".centre-window-label strong");
-    const labelSmall = freezeBoard.querySelector(".centre-window-label small");
-    if (labelSpan) labelSpan.textContent = "EMERGENCY CONTROL CORE";
-    if (labelStrong) labelStrong.textContent = `${completed}/8 SEALS`;
-    if (labelSmall) {
-      if (completed >= 6) labelSmall.textContent = "VAULT ACCESS NEARLY RESTORED";
-      else if (completed >= 3) labelSmall.textContent = "PARTIAL CONTROL RETURNING";
-      else labelSmall.textContent = "VAULT ACCESS LOCKED";
+      labelStrong.textContent = "UNLOCKED";
     }
   }
 
@@ -751,23 +620,52 @@
 
     for (let challengeId = 1; challengeId <= 8; challengeId += 1) {
       const slot = document.createElement("div");
-      slot.dataset.challengeId = String(challengeId);
       const seal = sealsByChallenge.get(challengeId);
 
       if (seal) {
         slot.className = "seal-slot is-recovered";
         slot.setAttribute("aria-label", `Recovered seal ${challengeId}: ${seal.label}, code number ${seal.number}`);
-        slot.appendChild(buildSealMedallion(seal, challengeId, "dashboard-seal-medallion"));
+
+        const content = document.createElement("div");
+        content.className = "seal-slot-content";
+
+        const iconWrap = document.createElement("div");
+        iconWrap.className = "seal-slot-icon";
+        iconWrap.appendChild(createSealIcon(seal.symbol));
+
+        const number = document.createElement("div");
+        number.className = "seal-slot-number";
+        number.textContent = String(seal.number);
+
+        const label = document.createElement("div");
+        label.className = "seal-slot-label";
+        label.textContent = seal.label;
+
+        const index = document.createElement("small");
+        index.textContent = String(challengeId).padStart(2, "0");
+
+        content.append(iconWrap, number, label, index);
+        slot.appendChild(content);
       } else {
         slot.className = "seal-slot is-pending";
         slot.setAttribute("aria-label", `Seal ${challengeId} not yet recovered`);
 
-        const pending = document.createElement("div");
-        pending.className = "dashboard-seal-pending";
-        const mark = document.createElement("span");
-        mark.textContent = "?";
-        pending.appendChild(mark);
-        slot.appendChild(pending);
+        const content = document.createElement("div");
+        content.className = "seal-slot-content";
+
+        const marker = document.createElement("div");
+        marker.className = "seal-slot-number";
+        marker.textContent = "?";
+
+        const label = document.createElement("div");
+        label.className = "seal-slot-label";
+        label.textContent = "LOCKED";
+
+        const index = document.createElement("small");
+        index.textContent = String(challengeId).padStart(2, "0");
+
+        content.append(marker, label, index);
+        slot.appendChild(content);
       }
 
       sealGrid.appendChild(slot);
@@ -791,7 +689,6 @@
     });
 
     renderSealGrid(team);
-    updateControlCoreProgress(team);
 
     const allSealsRecovered = Number(team.completedCount) >= 8;
 
@@ -917,7 +814,6 @@
     victoryTeamName.textContent = team.teamName || "Emergency Team";
     victoryHouse.textContent = `${houseLabel} House`;
     victoryTime.textContent = formatElapsed(Number(team.elapsedSeconds) || 0);
-    renderVictorySeals();
 
     if (victoryResultCode && window.FREEZE_RECOVERY) {
       victoryResultCode.textContent = window.FREEZE_RECOVERY.createResultCode(team);
@@ -967,26 +863,6 @@
     }
 
     emergencyBulletin.textContent = buildBulletinMessage(team);
-
-    if (missionStoryState && missionStoryText) {
-      if (completed >= 8) {
-        missionStoryState.textContent = "FINAL VAULT: UNLOCKED";
-        missionStoryText.textContent =
-          "All eight seals are secure. Enter the Emergency Vault and restore the heating.";
-      } else if (completed >= 6) {
-        missionStoryState.textContent = "EMERGENCY VAULT: NEARLY ACCESSIBLE";
-        missionStoryText.textContent =
-          `${completed}/8 seals recovered. Only ${8 - completed} more stand between your team and the heating controls.`;
-      } else if (completed >= 3) {
-        missionStoryState.textContent = "HEATING CONTROL: PARTIAL RESPONSE";
-        missionStoryText.textContent =
-          `${completed}/8 seals recovered. Frozen systems are beginning to respond. Keep going.`;
-      } else {
-        missionStoryState.textContent = "HEATING SYSTEM: LOCKED";
-        missionStoryText.textContent =
-          `${completed}/8 seals recovered. Find all eight to unlock the Emergency Vault.`;
-      }
-    }
 
     startClientTimer(team);
 
@@ -1072,8 +948,6 @@
           challengeAnswerHelp.textContent =
             "Submit one team answer when you are confident.";
 
-          challengeAnswerForm.classList.remove("is-lockout");
-          challengeAnswerForm.classList.add("is-unlocked");
           challengeMessage.classList.remove(
             "is-success",
             "is-penalty"
@@ -1081,12 +955,8 @@
 
           if (options.showExpiryMessage !== false) {
             challengeMessage.textContent =
-              "SECURITY UNLOCKED · You can submit again.";
+              "Penalty complete. You can submit again.";
           }
-
-          window.setTimeout(() => {
-            challengeAnswerForm.classList.remove("is-unlocked");
-          }, 900);
         }
 
         return;
@@ -1094,17 +964,16 @@
 
       challengeAnswerInput.disabled = false;
       challengeSubmitButton.disabled = true;
-      challengeAnswerForm.classList.remove("is-unlocked");
-      challengeAnswerForm.classList.add("is-lockout");
       challengeSubmitLabel.textContent =
-        `Locked · ${seconds}s`;
+        `Try again in ${seconds}s`;
       challengeAnswerHelp.textContent =
-        "Check your work. You can change the answer while the timer counts down.";
+        "You can change your answer while the penalty counts down.";
 
       challengeMessage.classList.remove("is-success");
       challengeMessage.classList.add("is-penalty");
       challengeMessage.textContent =
-        `SECURITY LOCKOUT · Wrong answer. Check your work. Try again in ${seconds} seconds.`;
+        `Wrong answer · ${seconds}-second penalty. ` +
+        "Review the puzzle before trying again.";
     };
 
     if (
@@ -1145,61 +1014,6 @@
     });
   }
 
-
-  function hideSealRecovery() {
-    if (!sealRecoveryOverlay) return;
-    sealRecoveryOverlay.hidden = true;
-    sealRecoveryOverlay.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("has-seal-recovery");
-    if (sealRecoveryIcon) sealRecoveryIcon.innerHTML = "";
-    if (sealRecoveryBadge) sealRecoveryBadge.textContent = "";
-  }
-
-  function showSealRecovery(definition, team) {
-    if (!sealRecoveryOverlay || !definition) return;
-
-    const seal = sealDefinitions[Number(definition.id)];
-    if (!seal) return;
-
-    if (sealRecoveryIcon) {
-      sealRecoveryIcon.innerHTML = "";
-      sealRecoveryIcon.appendChild(createSealIcon(seal.symbol));
-    }
-    if (sealRecoveryBadge) {
-      sealRecoveryBadge.textContent = String(seal.number);
-    }
-
-    if (sealRecoveryName) {
-      sealRecoveryName.textContent = `${seal.label} seal recovered`;
-    }
-
-    if (sealRecoveryNumber) {
-      sealRecoveryNumber.textContent = String(seal.number);
-    }
-
-    if (sealRecoveryCopy) {
-      const progress = Math.max(0, Math.min(8, Number(team?.completedCount) || 0));
-      sealRecoveryCopy.textContent =
-        progress >= 8
-          ? "All eight security seals are recovered. Return to the Mission Board to unlock the Emergency Vault."
-          : `Seal ${progress} of 8 secured. Return to the Mission Board to thaw this section of Charterhouse.`;
-    }
-
-    sealRecoveryOverlay.hidden = false;
-    sealRecoveryOverlay.setAttribute("aria-hidden", "false");
-    document.body.classList.add("has-seal-recovery");
-
-    window.requestAnimationFrame(() => {
-      sealRecoveryOverlay.classList.remove("is-entering");
-      void sealRecoveryOverlay.offsetWidth;
-      sealRecoveryOverlay.classList.add("is-entering");
-    });
-
-    window.setTimeout(() => {
-      sealRecoveryReturn?.focus({ preventScroll: true });
-    }, 160);
-  }
-
   function updateChallengeChrome(team) {
     if (!team || !currentChallengeId) return;
 
@@ -1238,7 +1052,6 @@
     stopChallengeCooldownTimer();
     challengeMessage.textContent = "";
     challengeMessage.classList.remove("is-success", "is-penalty");
-    challengeAnswerForm.classList.remove("is-lockout", "is-unlocked", "is-success-state");
 
     const enabled = Boolean(submission.enabled) && !solved;
     const inputEnabled =
@@ -1266,30 +1079,12 @@
 
   function renderChallenge(definition, team) {
     currentChallengeId = definition.id;
-    pendingSealPreviousTeam = null;
-    hideSealRecovery();
-    challengeAnswerForm.classList.remove("is-lockout", "is-unlocked", "is-success-state");
-
-    if (challengeAnswerForm.parentElement !== challengeAnswerHome) {
-      challengeAnswerHome.insertBefore(challengeAnswerForm, challengeAnswerMarker.nextSibling);
-    }
 
     challengeNumberLabel.textContent = String(definition.id).padStart(2, "0");
-    if (challengeHeaderIcon) {
-      challengeHeaderIcon.src = `assets/game-ui/challenge-${String(definition.id).padStart(2, "0")}.png?v=10C1`;
-    }
     challengeEyebrow.textContent = definition.eyebrow;
     challengeTitle.textContent = definition.title;
     challengeIntro.textContent = definition.intro;
     challengeDuration.textContent = definition.duration;
-
-    const narrative = challengeNarratives[definition.id] || {
-      story: "Recover the next security seal and bring the emergency heating system back online.",
-      task: "Solve the puzzle and submit one team answer."
-    };
-
-    if (challengeStory) challengeStory.textContent = narrative.story;
-    if (challengeTask) challengeTask.textContent = narrative.task;
 
     challengeContent.innerHTML = "";
 
@@ -1302,14 +1097,6 @@
     }
 
     configureChallengeSubmission(definition, team);
-
-    if (definition.id === 7) {
-      const crosswordAnswerHost = challengeContent.querySelector("[data-crossword-answer-host]");
-      if (crosswordAnswerHost) {
-        crosswordAnswerHost.appendChild(challengeAnswerForm);
-      }
-    }
-
     updateChallengeChrome(team);
   }
 
@@ -1365,8 +1152,6 @@
   }
 
   function returnToMissionBoard(options = {}) {
-    hideSealRecovery();
-    pendingSealPreviousTeam = null;
     stopChallengeCooldownTimer();
     currentChallengeId = null;
     showMission(currentTeam);
@@ -1475,10 +1260,19 @@
       persistTeamSnapshot(updatedTeam);
       updateChallengeChrome(updatedTeam);
 
-      challengeAnswerForm.classList.remove("is-lockout", "is-unlocked");
-      challengeAnswerForm.classList.add("is-success-state");
-      pendingSealPreviousTeam = previousTeam;
-      showSealRecovery(definition, updatedTeam);
+      window.setTimeout(() => {
+        currentChallengeId = null;
+        window.history.replaceState(
+          { screen: "mission" },
+          "",
+          window.location.pathname + window.location.search
+        );
+
+        showMission(updatedTeam, {
+          previousTeam,
+          animateNew: true
+        });
+      }, 850);
 
       return {
         ...result,
@@ -1564,17 +1358,25 @@
       challengeMessage.classList.remove("is-penalty");
       challengeMessage.classList.add("is-success");
       challengeSubmitLabel.textContent = "Access granted";
-      challengeAnswerForm.classList.remove("is-lockout", "is-unlocked");
-      challengeAnswerForm.classList.add("is-success-state");
 
       const previousTeam = currentTeam;
       const updatedTeam = result.team || await api.getTeamState(currentSession);
 
       currentTeam = updatedTeam;
       persistTeamSnapshot(updatedTeam);
-      updateChallengeChrome(updatedTeam);
-      pendingSealPreviousTeam = previousTeam;
-      showSealRecovery(definition, updatedTeam);
+
+      window.setTimeout(() => {
+        currentChallengeId = null;
+        window.history.replaceState(
+          { screen: "mission" },
+          "",
+          window.location.pathname + window.location.search
+        );
+        showMission(updatedTeam, {
+          previousTeam,
+          animateNew: true
+        });
+      }, 300);
     } catch (error) {
       console.error("Challenge submission failed:", error);
       challengeMessage.textContent = mapApiError(error);
@@ -1616,10 +1418,10 @@
       window.location.pathname + window.location.search
     );
     registrationForm.reset();
-    shownMembers = 4;
+    shownMembers = 2;
 
     document.querySelectorAll(".optional-member").forEach(field => {
-      field.classList.remove("is-hidden");
+      field.classList.add("is-hidden");
       const input = field.querySelector("input");
       if (input) input.value = "";
     });
@@ -1776,22 +1578,6 @@
     returnToMissionBoard();
   });
 
-  sealRecoveryReturn?.addEventListener("click", () => {
-    const previousTeam = pendingSealPreviousTeam;
-    pendingSealPreviousTeam = null;
-    hideSealRecovery();
-    currentChallengeId = null;
-    window.history.replaceState(
-      { screen: "mission" },
-      "",
-      window.location.pathname + window.location.search
-    );
-    showMission(currentTeam, {
-      previousTeam,
-      animateNew: true
-    });
-  });
-
   challengeFieldKitButton.addEventListener("click", () => {
     window.FREEZE_FIELD_KIT?.open();
   });
@@ -1823,11 +1609,6 @@
   });
 
   proceedToVaultButton.addEventListener("click", () => {
-    if (!currentTeam || Number(currentTeam.completedCount) < 8 || currentTeam.finished) return;
-    showVault(currentTeam);
-  });
-
-  boardCentreButton?.addEventListener("click", () => {
     if (!currentTeam || Number(currentTeam.completedCount) < 8 || currentTeam.finished) return;
     showVault(currentTeam);
   });

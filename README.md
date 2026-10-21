@@ -560,7 +560,7 @@ The MacBook Neo responsive pass and whole-game visual/UX redesign are reserved
 for Phase 10A–10C so all eight puzzles can be improved consistently.
 
 
-# Task 10B2e — Universal 30-second wrong-answer penalty
+# Task 10A3 — Universal 30-second wrong-answer penalty
 
 Challenge 01 remains content-frozen from 9A1.
 
@@ -620,7 +620,7 @@ hidden only for this challenge. Challenge 01 remains unchanged.
 is connected to actual game completion in 9B-D.
 
 
-# Task 10B2e — Screenshot-led layout correction
+# Task 10A3 — Screenshot-led layout correction
 
 Based on the 1536×960 Chrome screenshot:
 
@@ -694,7 +694,7 @@ accepted answer fingerprint(s), enable submission, inherit the global
 30-second wrong-answer penalty, and award Book seal 2.
 
 
-# Task 10B2e — Manual extraction correction
+# Task 10A3 — Manual extraction correction
 
 9C-B was reopened after testing feedback.
 
@@ -721,7 +721,7 @@ can be tested, but Submit is still disabled. 9C-C will enable validation,
 The Kazakh wording is unchanged.
 
 
-# Task 10B2e — Card readability pass
+# Task 10A3 — Card readability pass
 
 Based directly on live-browser screenshot feedback.
 
@@ -834,7 +834,7 @@ Frozen puzzle:
 The challenge page itself does not reveal the shift value or decoded plaintext.
 
 
-# Task 10B2e — Caesar shift changed to 8
+# Task 10A3 — Caesar shift changed to 8
 
 Reason for revision:
 - the Field Kit Caesar tool defaults to shift 3
@@ -1163,7 +1163,7 @@ Target solve time: 7–9 minutes.
 Eventual reward: Key seal / code 9.
 
 
-# Task 10B2e — Extraction labels and BANCO clue refinement
+# Task 10A3 — Extraction labels and BANCO clue refinement
 
 Changes from 9G-B1:
 - extraction cells now use A, B, C, D, E, F instead of 1–6 so they cannot
@@ -1518,7 +1518,7 @@ Frozen specification:
 It marks the Final Vault and all of Phase 9 as frozen.
 
 
-# Phase 10B2e — MacBook Neo responsive QA
+# Phase 10A3 — MacBook Neo responsive QA
 
 Target test viewport:
 - 1204 × 680 CSS px
@@ -1544,7 +1544,7 @@ All Phase 9 puzzle answers, cooldowns, seals, persistence, offline logic,
 Final Vault code and FINISH flow remain unchanged.
 
 
-# Phase 10B2e — Single-screen game shell
+# Phase 10A3 — Single-screen game shell
 
 10A1 is superseded. This is a structural responsive redesign rather than a compression pass.
 
@@ -1573,7 +1573,7 @@ Final Vault: route builder and circular vault fill the entire stage.
 No puzzle answers, validation rules, cooldowns, seals, persistence, offline logic, or FINISH flow were changed.
 
 
-# 10B2e — QA hotfix
+# 10A3 — QA hotfix
 
 Fixes three issues found immediately after deploying 10A2:
 
@@ -1597,7 +1597,7 @@ No puzzle logic, answers, cooldowns, seals, offline behavior or final-vault
 finish logic were changed.
 
 
-# Phase 10B2e — EAL readability / layout correction
+# Phase 10A3 — EAL readability / layout correction
 
 This pass responds to screenshot QA after the structural 10A2 rebuild.
 
@@ -1621,227 +1621,3 @@ Specific changes:
 - desktop and 1204×680 use the same readable information hierarchy
 
 No answers, cooldowns, seals, persistence, offline behavior or FINISH logic changed.
-
-
-# Phase 10B2e — Story + EAL readability
-
-Goals:
-- make the overall Freeze storyline explicit
-- make each puzzle feel like one step in the same emergency
-- make student-facing instructions visibly larger
-- stop title/instruction clipping
-- make the Security Tool Kit obvious
-- show all four student name boxes during registration
-- keep Phase 9 puzzle logic unchanged
-
-Story continuity:
-1. House of Confusion — recover the missing heating-control key
-2. Lost in Almaty — restore the diverted emergency control signal
-3. Secret Message — rebuild the final multilingual transmission
-4. Telegram — decode a message from the locked control room
-5. Timetable — locate the seal hidden in the school timetable
-6. Brain Freeze — restart four frozen emergency circuits
-7. Crossword — unlock the frozen school archive
-8. Memory — analyse snow-leopard security footage
-9. Final Vault — combine the seals and restart heating
-
-Every challenge now has a prominent MISSION / YOUR TASK strip.
-The Mission Board now gives a changing story status as seals are recovered.
-
-
-# Phase 10B2e — Large-text / allow-scroll pass
-
-The previous single-screen requirement was making important text too small.
-10B2e deliberately changes the acceptance rule:
-
-- readability is more important than fitting every pixel into 680px height
-- normal vertical scrolling is allowed
-- no important clue/instruction should be microscopic
-- complete student artwork must remain visible rather than being cropped
-
-Challenge 1 specifically:
-- four cards remain in one row
-- each full 3:4 suspect card is shown using object-fit: contain
-- the evidence section and controls below each card remain visible
-- clue numbers and clue text are larger
-- the short intro under the title is larger
-- the 4 minute estimate is larger
-
-All other challenge pages receive the same treatment:
-larger top-of-page metadata, instructions, clues, inputs and task text.
-
-No puzzle logic, answers, cooldowns, seals or FINISH behavior changed.
-
-# Phase 10B2e — Scroll unlock + bigger font hotfix
-
-This build fixes the regression where the desktop challenge pages still had no usable
-vertical scrollbar because `.site-shell` remained locked to `100dvh` with `overflow:hidden`.
-
-10B2e therefore does two things:
-
-1. **actually unlocks scrolling** on mission/challenge/vault screens by overriding the
-   active `.site-shell` wrappers, not just the inner challenge panels;
-2. **pushes the typography further upward** for the metadata and instructions that were
-   still too small for EAL students at 1204×680.
-
-Key outcomes:
-- challenge pages can scroll on desktop;
-- House of Confusion cards can be viewed in full vertically;
-- clue numbers, clue text, intro line, and `EST. 4 min` are materially larger;
-- challenge chrome and instruction text are larger across all pages.
-
-# Phase 10B2e — layout rebalance
-
-This pass specifically corrects three presentation regressions reported after 10A6:
-
-- the **team setup** screen felt too empty and the house logos were too small;
-- the **codename reveal** screen was under-using the available space;
-- the **mission board** had been over-compressed by the single-screen shell rules and
-  looked squashed into a shallow strip.
-
-10B2e therefore:
-- enlarges the house selection cards and logos while preserving four visible name fields;
-- expands the codename reveal composition;
-- restores the mission board to a proper board + sidebar layout.
-
-# Phase 10B2e — puzzle layout + unlimited memory review
-
-This pass fixes three specific QA issues:
-
-- **Secret Message:** removes the large dead area below the decoder rail and keeps the
-  decoded-message submission bar visible while the team works.
-- **Frozen Crossword:** redesigns the page around a larger crossword grid and larger clue
-  text. The extraction step returns to a full-width strip underneath rather than wasting a
-  narrow right-hand column.
-- **Memory Test:** the evidence desk now uses the full page width with larger objects and
-  protected text labels. After the first 30-second observation, teams may take **unlimited
-  10-second reviews** whenever they need them.
-
-The unnecessary `SEPTEMBER 2026` label has also been removed from the masthead.
-
-
-# Phase 10B2e — Visual language + game feel
-
-10B2e begins the final visual/gamification phase while keeping the 10A8 usability baseline.
-
-Implemented in this build:
-- coherent illustrated mission icon family for all eight board challenges;
-- frozen vs recovered mission-tile styling and stronger hover feedback;
-- collectible-style recovered security-seal medallions;
-- dynamic Emergency Control Core progress label;
-- stronger team/House identity treatment;
-- Security Tool Kit case icon and icon family for every tool;
-- Secret Message readability repair: larger card letters, larger placed cards, larger extraction instructions, unclipped dark-blue final extraction bar;
-- reduced-motion fallbacks retained.
-
-No puzzle answers, validation, cooldowns, persistence, offline behavior or final FINISH logic changed.
-
-# Phase 10B2e — restrained visual art pass
-
-10B2e keeps the established Charterhouse cream/navy/pink interface and deliberately
-avoids the over-the-top fantasy UI concepts explored during visual ideation.
-
-Key corrections and upgrades:
-- landing screen now uses the exact approved Charterhouse Almaty campus photograph
-  already embedded in the game's final-scene asset;
-- no invented school building is introduced;
-- mission-board solved tiles genuinely lose their opaque ice layer and reveal the
-  same continuous campus photograph underneath;
-- the underlying snowy board photo no longer includes decorative seal medallions;
-- the final fully-restored state still changes to the approved thawed campus image;
-- the Snow Leopard seal uses an unmistakable paw symbol instead of the horned-face icon;
-- control-core text is stacked so it cannot overflow over itself;
-- Lost in Almaty starts with an empty route: students must click Abai Square themselves;
-- Challenges 1–8 receive restrained surface/art polish without changing their mechanics.
-
-Puzzle answers, seals, cooldown behavior and final vault code are unchanged.
-
-
-# Phase 10B2e — Illustrated asset integration
-
-This is the code build that actually integrates the approved illustrated game-asset sheet.
-
-What changed:
-- board challenge badges now use the illustrated challenge artwork from the approved asset sheet;
-- the challenge tiles themselves remain the established frozen panels;
-- solved tiles still clear away to reveal the same continuous Charterhouse campus photograph underneath;
-- locked/recovered seal slots now use illustrated frozen/restored medallion artwork;
-- the Snow Leopard recovered seal uses the illustrated snow-leopard emblem;
-- Security Tool Kit and Leaderboard buttons use the illustrated case/trophy graphics;
-- the compact Security Tool Kit button on challenge/vault screens uses the same illustrated case;
-- all new artwork is local and precached for offline use.
-
-What did NOT change:
-- actual Charterhouse campus photographs;
-- mission-board continuous reveal behaviour;
-- puzzle logic or answers;
-- cooldowns, final-vault code, offline-first state;
-- existing 10A readability/scrolling work.
-
-# Phase 10B2e — final student-friendly visual pass
-
-This pass deliberately keeps the restrained Charterhouse look while making the
-approved illustrated game assets more visible. It also simplifies the opening
-screen for Year 7 / EAL students:
-
-- `EMERGENCY PROTOCOL 09` is now `SCHOOL EMERGENCY MISSION`.
-- the confusing `Character-building` status card is replaced by `HEATING SYSTEM / LOCKED`.
-- the rotating bulletin messages now use short, literal language.
-- the homepage gains a very subtle layer of the **real Charterhouse campus image** already
-  used by the game; no invented school artwork is introduced.
-- challenge-board illustrated icons are larger and clearer.
-- seal medallions and utility buttons are more prominent without changing the board itself.
-- a new two-colour snowflake favicon is used so the browser-tab icon is actually visible.
-
-
-# Phase 10B2e — final polish/fix pass
-
-- Homepage campus photography moved into a deliberate right-side hero composition using the existing real Charterhouse campus image.
-- Primary actions receive a consistent illustrated snow/security game-button treatment while retaining live HTML text.
-- Team-assigned screen rebuilt as a wide mission card with the actual selected House crest.
-- Challenge headings now use the approved illustrated challenge artwork as small badges.
-- Completed challenge status gains a restrained recovered-seal reward treatment.
-- Crossword final answer form is physically moved inside the crossword card directly below the A–F extraction strip.
-- No answer logic, cooldown rules, seal values, route logic or final-vault code changed.
-
-## 10B2e QA focus
-- Homepage now uses the real Charterhouse campus as a deliberate right-side composition, not a small floating image.
-- All primary actions use a consistent illustrated live-HTML game button system.
-- Team-assigned screen is a wide mission card with selected House crest and stronger use of space.
-- Challenge headers use the approved illustrated challenge graphics as badges.
-- Solved challenge top status shows a restrained recovered-seal medallion.
-- Crossword answer form now sits directly below the A–F extraction strip inside the crossword card.
-
-# Phase 10C1d — Interaction + feedback system
-
-10C1d starts the approved game-feel phase while keeping the frozen 10B2e visual/layout baseline.
-There is no sound.
-
-Implemented:
-- restrained hover / press / keyboard-focus feedback for primary controls;
-- clearer selected states for Logic, Secret Message, Timetable and Memory;
-- stronger drag/drop target feedback in Secret Message and Timetable;
-- clearer current-stop feedback and a short click pulse on the Almaty map;
-- stronger active word/current cell feedback in the Crossword;
-- visible "camera feed online" transition when Memory LOOK AGAIN is used;
-- consistent wrong-answer SECURITY LOCKOUT presentation with the existing 30-second timer;
-- consistent SECURITY UNLOCKED message when the cooldown finishes;
-- correct answers now show an ACCESS GRANTED seal-recovery card with the seal name and number;
-- students explicitly choose RETURN TO MISSION BOARD so they can see what they earned;
-- returning to the board still triggers the existing tile-thaw / new-seal progress animation;
-- all new motion respects prefers-reduced-motion.
-
-Not changed:
-- page layouts;
-- puzzle answers or mechanics;
-- 30-second cooldown length;
-- seal numbers;
-- final-vault code;
-- offline-first architecture;
-- approved 10B2e graphics.
-
-## 10C1d — simple seal system fix
-- Replaced the detailed/gold raster seal treatment with one simple reusable SVG seal design.
-- Same seal component is used on the recovery popup, Mission Board collection, and Victory background.
-- Retains the eight canonical seal symbols/numbers used by the Final Vault.
-- Removes broken recovery-seal image dependency.
