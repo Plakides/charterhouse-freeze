@@ -577,6 +577,7 @@
 
         const machine = root.querySelector(".final-vault-machine");
         machine?.classList.add("is-code-rejected");
+        window.FREEZE_FX?.play("wrong");
         window.setTimeout(() => {
           machine?.classList.remove("is-code-rejected");
         }, 620);
@@ -594,6 +595,8 @@
       cooldown?.clear(teamId, VAULT_COOLDOWN_ID);
       clearCooldownTimer();
       updateCooldownUi();
+
+      window.FREEZE_FX?.vaultUnlock();
 
       const animation = playVictory(() => {
         finishMission(result.team || team);

@@ -28,8 +28,11 @@
   const beginButton = document.getElementById("beginButton");
   const brandHome = document.getElementById("brandHome");
   const registrationForm = document.getElementById("registrationForm");
-  const addMemberButton = document.getElementById("addMemberButton");
-  const memberCount = document.getElementById("memberCount");
+  const nameSection = document.getElementById("nameSection");
+  const nameSectionTitle = document.getElementById("nameSectionTitle");
+  const student1Label = document.getElementById("student1Label");
+  const student2Field = document.getElementById("student2Field");
+  const dashboardKicker = document.getElementById("dashboardKicker");
   const formMessage = document.getElementById("formMessage");
   const registrationSubmit = registrationForm.querySelector('button[type="submit"]');
 
@@ -138,7 +141,6 @@
     8: Object.freeze({ symbol: "compass", number: 3, label: "Compass" })
   });
 
-  let shownMembers = 2;
   let currentSession = null;
   let currentTeam = null;
   let timerInterval = null;
@@ -188,7 +190,7 @@
     if (label) {
       label.textContent = isBusy
         ? "Contacting emergency network…"
-        : "Assign team codename";
+        : "Get my codename";
     }
 
     registrationForm.querySelectorAll("input, button").forEach(control => {
@@ -209,24 +211,29 @@
     }
   }
 
-  function addMemberField() {
-    if (shownMembers >= 4) return;
-
-    shownMembers += 1;
-    const field = document.querySelector(`[data-member="${shownMembers}"]`);
-
-    if (field) {
-      field.classList.remove("is-hidden");
-      const input = field.querySelector("input");
-      if (input) input.focus();
-    }
-
-    updateMemberControls();
+  function selectedMode() {
+    const value = registrationForm.elements.mode?.value;
+    return value === "solo" || value === "pair" ? value : "";
   }
 
-  function updateMemberControls() {
-    memberCount.textContent = `${shownMembers} of 4 spaces shown`;
-    addMemberButton.hidden = shownMembers >= 4;
+  function updateModeFields(options = {}) {
+    const mode = selectedMode();
+    const pair = mode === "pair";
+
+    nameSection.hidden = !mode;
+    student2Field.hidden = !pair;
+    nameSectionTitle.textContent = pair ? "Your first names" : "Your first name";
+    student1Label.innerHTML = pair
+      ? "Player 1 <b>required</b>"
+      : "Your first name <b>required</b>";
+
+    if (!pair && registrationForm.elements.student2) {
+      registrationForm.elements.student2.value = "";
+    }
+
+    if (mode && options.focus) {
+      registrationForm.elements.student1?.focus();
+    }
   }
 
   function cleanName(value) {
@@ -234,7 +241,11 @@
   }
 
   function collectStudents() {
-    return ["student1", "student2", "student3", "student4"]
+    const fields = selectedMode() === "pair"
+      ? ["student1", "student2"]
+      : ["student1"];
+
+    return fields
       .map(name => cleanName(registrationForm.elements[name]?.value))
       .filter(Boolean);
   }
@@ -248,19 +259,36 @@
       return "Choose your House first.";
     }
 
+    const mode = selectedMode();
+
+    if (!mode) {
+      return "Choose Solo or Pair.";
+    }
+
     const students = collectStudents();
 
-    if (students.length < 2 || students.length > 4) {
-      return "Enter between two and four team members.";
+    if (mode === "solo" && students.length !== 1) {
+      return "Enter your first name.";
+    }
+
+    if (mode === "pair" && students.length !== 2) {
+      return "Enter both first names.";
     }
 
     const normalised = students.map(name => name.toLocaleLowerCase());
 
     if (new Set(normalised).size !== normalised.length) {
-      return "Each team member should only be entered once.";
+      return "Enter two different names.";
     }
 
     return "";
+  }
+
+  function isSoloTeam(team) {
+    const count = Array.isArray(team?.students)
+      ? team.students.length
+      : Number(team?.studentCount) || 0;
+    return count === 1;
   }
 
   function mapApiError(error) {
@@ -268,17 +296,17 @@
       case "GAME_INACTIVE":
         return "Registration is currently closed. Ask your tutor before trying again.";
       case "INVALID_TEAM_SIZE":
-        return "Teams must contain between two and four students.";
+        return "Enter one name to play solo, or two names to play as a pair.";
       case "INVALID_HOUSE":
         return "Choose one of the four Houses.";
       case "DUPLICATE_STUDENT":
-        return "Each team member should only be entered once.";
+        return "Enter two different names.";
       case "STUDENT_NAME_TOO_LONG":
         return "One of those names is too long. First names only, please.";
       case "TEAM_NAMES_EXHAUSTED":
         return "The codename generator has run out of ideas. Please tell your tutor.";
       case "MISSION_ALREADY_FINISHED":
-        return "This team has already completed the mission.";
+        return "This mission has already been completed.";
       case "CHALLENGE_NOT_READY":
         return "That challenge has not been built yet.";
       case "MISSION_NOT_STARTED":
@@ -302,11 +330,7 @@
 
     summaryHouse.textContent = team.houseName || houseNames[team.house] || team.house;
 
-    const count = Array.isArray(team.students)
-      ? team.students.length
-      : Math.max(0, Number(team.studentCount) || 0);
-
-    summaryMembers.textContent = `${count} ${count === 1 ? "student" : "students"}`;
+    summaryMembers.textContent = isSoloTeam(team) ? "Solo" : "Pair";
 
     showScreen("reveal");
     setStatus(`${team.teamName} is registered and ready to begin.`);
@@ -622,52 +646,39 @@
       const slot = document.createElement("div");
       const seal = sealsByChallenge.get(challengeId);
 
+      slot.dataset.sealSlot = String(challengeId);
+
+      const medal = document.createElement("div");
+      medal.className = "seal-medal";
+
+      const label = document.createElement("div");
+      label.className = "seal-slot-label";
+
       if (seal) {
         slot.className = "seal-slot is-recovered";
         slot.setAttribute("aria-label", `Recovered seal ${challengeId}: ${seal.label}, code number ${seal.number}`);
 
-        const content = document.createElement("div");
-        content.className = "seal-slot-content";
+        medal.appendChild(createSealIcon(seal.symbol));
 
-        const iconWrap = document.createElement("div");
-        iconWrap.className = "seal-slot-icon";
-        iconWrap.appendChild(createSealIcon(seal.symbol));
-
-        const number = document.createElement("div");
+        const number = document.createElement("b");
         number.className = "seal-slot-number";
         number.textContent = String(seal.number);
+        medal.appendChild(number);
 
-        const label = document.createElement("div");
-        label.className = "seal-slot-label";
         label.textContent = seal.label;
-
-        const index = document.createElement("small");
-        index.textContent = String(challengeId).padStart(2, "0");
-
-        content.append(iconWrap, number, label, index);
-        slot.appendChild(content);
       } else {
         slot.className = "seal-slot is-pending";
         slot.setAttribute("aria-label", `Seal ${challengeId} not yet recovered`);
 
-        const content = document.createElement("div");
-        content.className = "seal-slot-content";
+        const locked = document.createElement("img");
+        locked.src = "assets/game-ui/seal-locked.webp";
+        locked.alt = "";
+        medal.appendChild(locked);
 
-        const marker = document.createElement("div");
-        marker.className = "seal-slot-number";
-        marker.textContent = "?";
-
-        const label = document.createElement("div");
-        label.className = "seal-slot-label";
-        label.textContent = "LOCKED";
-
-        const index = document.createElement("small");
-        index.textContent = String(challengeId).padStart(2, "0");
-
-        content.append(marker, label, index);
-        slot.appendChild(content);
+        label.textContent = "Locked";
       }
 
+      slot.append(medal, label);
       sealGrid.appendChild(slot);
     }
 
@@ -680,15 +691,41 @@
 
     resetIceBoard();
 
+    const newlySolved = [];
+
     freezeBoard.querySelectorAll(".challenge-tile").forEach(tile => {
       const challengeId = Number(tile.dataset.challenge);
       if (!currentCompleted.has(challengeId)) return;
 
       const shouldAnimate = Boolean(animateNew && !previousCompleted.has(challengeId));
       setTileRevealed(tile, true, shouldAnimate);
+
+      if (shouldAnimate) {
+        newlySolved.push({ challengeId, tile });
+      }
     });
 
     renderSealGrid(team);
+
+    newlySolved.forEach(({ challengeId, tile }) => {
+      const seal = sealDefinitions[challengeId];
+      const slot = sealGrid?.querySelector(`[data-seal-slot="${challengeId}"]`);
+
+      window.FREEZE_FX?.celebrateSolve({
+        tile,
+        slot,
+        iconNode: seal ? createSealIcon(seal.symbol) : null
+      });
+
+      if (seal) {
+        window.setTimeout(() => {
+          showDashboardToast(
+            `${seal.label} seal recovered`,
+            `Code number ${seal.number}. Keep it for the final vault.`
+          );
+        }, 700);
+      }
+    });
 
     const allSealsRecovered = Number(team.completedCount) >= 8;
 
@@ -712,6 +749,10 @@
 
     if (progressDemoRaw) {
       return `PROGRESS DEMO: dashboard is simulating ${team.completedCount}/8 completed challenges.`;
+    }
+
+    if (window.FREEZE_FX?.leopardLine) {
+      return window.FREEZE_FX.leopardLine(team.completedCount, team.finished);
     }
 
     if (team.finished) {
@@ -820,6 +861,7 @@
     }
 
     showScreen("victory");
+    window.FREEZE_FX?.victory();
     setStatus(`${team.teamName} restored the school systems.`);
   }
 
@@ -841,6 +883,11 @@
     const percent = Math.max(0, Math.min(100, (completed / 8) * 100));
 
     missionTeamName.textContent = team.teamName;
+    if (dashboardKicker) {
+      dashboardKicker.textContent = isSoloTeam(team)
+        ? "EMERGENCY RESPONSE AGENT"
+        : "EMERGENCY RESPONSE TEAM";
+    }
     missionHouse.textContent = `${houseLabel} House`;
     missionProgress.textContent = `${completed}/8`;
     sidebarProgress.textContent = `${completed}/8`;
@@ -862,7 +909,13 @@
       setStatus(`${team.teamName} mission timer is running.`);
     }
 
-    emergencyBulletin.textContent = buildBulletinMessage(team);
+    const leopardProgressKey = `${completed}:${Boolean(team.finished)}`;
+
+    if (emergencyBulletin.dataset.progressKey !== leopardProgressKey) {
+      emergencyBulletin.dataset.progressKey = leopardProgressKey;
+      emergencyBulletin.textContent = buildBulletinMessage(team);
+      window.FREEZE_FX?.leopardReact();
+    }
 
     startClientTimer(team);
 
@@ -946,7 +999,7 @@
           challengeSubmitButton.disabled = false;
           challengeSubmitLabel.textContent = "Submit answer";
           challengeAnswerHelp.textContent =
-            "Submit one team answer when you are confident.";
+            "Submit your answer when you are confident.";
 
           challengeMessage.classList.remove(
             "is-success",
@@ -1002,6 +1055,7 @@
 
   function startWrongAnswerCooldown(definition, team) {
     cooldown.start(team.teamId, definition.id);
+    window.FREEZE_FX?.wrong();
 
     runSubmissionHook(definition, "onWrongAnswer", {
       teamId: team.teamId,
@@ -1063,7 +1117,7 @@
     challengeAnswerHelp.textContent = solved
       ? "This challenge is already complete."
       : enabled
-        ? "Submit one team answer when you are confident."
+        ? "Submit your answer when you are confident."
         : inputEnabled
           ? "Work out the message yourself and type it here."
           : "Answer submission will activate when this puzzle is installed.";
@@ -1135,6 +1189,7 @@
     renderChallenge(definition, currentTeam);
     startClientTimer(currentTeam);
     showScreen("challenge");
+    if (options.pushHistory !== false) window.FREEZE_FX?.play("tick");
     setStatus(`Challenge ${String(id).padStart(2, "0")}: ${definition.title}`);
 
     if (options.pushHistory !== false) {
@@ -1418,15 +1473,7 @@
       window.location.pathname + window.location.search
     );
     registrationForm.reset();
-    shownMembers = 2;
-
-    document.querySelectorAll(".optional-member").forEach(field => {
-      field.classList.add("is-hidden");
-      const input = field.querySelector("input");
-      if (input) input.value = "";
-    });
-
-    updateMemberControls();
+    updateModeFields();
     formMessage.textContent = "";
     showScreen("start");
     setStatus(message || "Emergency system awaiting response.");
@@ -1467,7 +1514,7 @@
       }
     } catch (error) {
       console.error("Local session restore failed:", error);
-      clearSessionAndReturnHome("The saved local team could not be restored. Start a new team.");
+      clearSessionAndReturnHome("The saved mission could not be restored. Please register again.");
     } finally {
       restoring = false;
     }
@@ -1668,7 +1715,7 @@
 
   beginButton.addEventListener("click", () => {
     showScreen("register");
-    setStatus("Emergency response team registration in progress.");
+    setStatus("Registration in progress.");
   });
 
   brandHome.addEventListener("click", () => {
@@ -1697,7 +1744,9 @@
     setStatus("Emergency system awaiting response.");
   });
 
-  addMemberButton.addEventListener("click", addMemberField);
+  registrationForm.querySelectorAll('input[name="mode"]').forEach(input => {
+    input.addEventListener("change", () => updateModeFields({ focus: true }));
+  });
 
   registrationForm.addEventListener("submit", async event => {
     event.preventDefault();
@@ -1716,7 +1765,7 @@
 
     formMessage.textContent = "";
     setRegistrationBusy(true);
-    setStatus("Creating this team on this device…");
+    setStatus("Creating your mission on this device…");
 
     try {
       const team = await api.registerTeam({
@@ -1757,7 +1806,7 @@
       console.error("Could not start mission:", error);
 
       if (isDeadSessionError(error)) {
-        clearSessionAndReturnHome("Team session expired. Please register again.");
+        clearSessionAndReturnHome("Session expired. Please register again.");
         return;
       }
 
@@ -1789,6 +1838,6 @@
   window.FREEZE_LEADERBOARD?.initialiseOverlay();
 
   applyResetQueryParameter();
-  updateMemberControls();
+  updateModeFields();
   restoreSavedSession();
 })();

@@ -325,10 +325,9 @@
           </section>
 
           <section class="timetable-team-tip">
-            <span>TEAM TIP</span>
+            <span>TIP</span>
             <p>
-              One person can move lesson cards while someone else checks every
-              rule after each change.
+              After every move, check all five rules again.
             </p>
           </section>
         </aside>

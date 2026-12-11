@@ -575,7 +575,7 @@
         : "FIRST LOOK";
 
       const copy = isReview
-        ? "Check only the details your team was unsure about. The desk will freeze again automatically."
+        ? "Check only the details you were unsure about. The desk will freeze again automatically."
         : "Memorise colours, words, numbers, positions and directions. You will not keep the desk open.";
 
       return `
@@ -679,7 +679,7 @@
         : recoveryPending
           ? "Recovery review unlocks when the penalty ends."
           : optionalReviewAvailable
-            ? "Your team has one optional second look."
+            ? "You have one optional second look."
             : "No optional second look remains.";
 
       const reviewCopy = recoveryAvailable
@@ -749,7 +749,7 @@
             <h3>Thirty seconds. Nine pieces of evidence.</h3>
             <p>
               When you begin, the security desk appears for exactly 30 seconds.
-              Memorise as much as your team can before it freezes over.
+              Memorise as much as you can before it freezes over.
             </p>
 
             <div class="memory-role-grid">
@@ -857,12 +857,12 @@
     id: challengeId,
     shortTitle: "MEMORY",
     title: "The Snow Leopard’s Memory Test",
-    eyebrow: "OBSERVATION · TEAM MEMORY",
+    eyebrow: "OBSERVATION · MEMORY",
     duration: "6–8 min",
     intro:
       "The snow leopard has left nine pieces of evidence on a security desk. Study them before the desk freezes over.",
     brief:
-      "Divide the observation work across your team: numbers, objects, words and positions. Memory affects your time, never whether you can finish the game.",
+      "Watch for numbers, objects, words and positions. Memory affects your time, never whether you can finish the game.",
     submission: {
       kind: "text",
       label: "Six-digit vault code",

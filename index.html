@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="manifest" href="manifest.webmanifest?v=10A3">
+  <link rel="manifest" href="manifest.webmanifest?v=11A1">
   <meta name="theme-color" content="#092140">
   <link rel="icon" type="image/png" href="assets/branding/charterhouse-logo.png">
   <title>The Great Charterhouse Freeze</title>
   <meta name="description" content="Charterhouse Almaty House Challenge">
-  <link rel="stylesheet" href="css/main.css?v=10A3">
-  <link rel="stylesheet" href="css/components.css?v=10A3">
-  <link rel="stylesheet" href="css/animations.css?v=10A3">
+  <link rel="stylesheet" href="css/main.css?v=11A1">
+  <link rel="stylesheet" href="css/components.css?v=11A1">
+  <link rel="stylesheet" href="css/animations.css?v=11A1">
+  <link rel="stylesheet" href="css/v11.css?v=11A1">
+  <script src="js/hd.js?v=11A1"></script>
 </head>
 <body>
   <div class="site-shell" id="app">
@@ -21,7 +23,10 @@
       <div class="brand-meta" aria-label="Game context">
         <span class="eyebrow">HOUSE CHALLENGE</span>
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>ALMATY · SEPTEMBER 2026</span>
+        <span>ALMATY · DECEMBER 2026</span>
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" title="Turn game sound on or off">
+          <span class="sound-toggle-icon" aria-hidden="true"></span><span id="soundToggleLabel">Sound on</span>
+        </button>
       </div>
     </header>
 
@@ -48,8 +53,8 @@
               An unexplained systems failure has frozen Charterhouse Almaty.
               Eight security seals are missing.
             </p>
-            <div class="snow-leopard-note">
-              <span class="status-lamp" aria-hidden="true"></span>
+            <div class="snow-leopard-note has-avatar">
+              <img class="leopard-avatar" src="assets/game-ui/snow-leopard-emblem.webp" alt="">
               <span>The snow leopard denies involvement.</span>
             </div>
             <div class="offline-readiness-card is-checking" id="offlineReadiness" role="status" aria-live="polite" title="This checks whether the complete game has been saved to this browser for offline use.">
@@ -84,9 +89,9 @@
 
       <section class="screen registration-screen" id="screenRegister" aria-labelledby="registerTitle" hidden>
         <div class="section-heading">
-          <p class="protocol protocol-dark">EMERGENCY RESPONSE TEAM</p>
-          <h2 id="registerTitle">Assemble your team</h2>
-          <p>Choose your House, then enter between two and four team members.</p>
+          <p class="protocol protocol-dark">EMERGENCY RESPONSE</p>
+          <h2 id="registerTitle">Set up your mission</h2>
+          <p>Choose your House, then play solo or as a pair.</p>
         </div>
 
         <form id="registrationForm" novalidate>
@@ -134,38 +139,50 @@
           <fieldset class="form-section">
             <legend>
               <span class="step-number">02</span>
-              Identify your team
+              Solo or pair?
+            </legend>
+
+            <div class="mode-grid" role="radiogroup" aria-label="Play solo or as a pair">
+              <label class="mode-card">
+                <input type="radio" name="mode" value="solo">
+                <span class="mode-card-inner">
+                  <span class="mode-card-figure" aria-hidden="true"><i></i></span>
+                  <span class="mode-card-copy"><strong>Solo</strong><small>One player</small></span>
+                </span>
+              </label>
+
+              <label class="mode-card">
+                <input type="radio" name="mode" value="pair">
+                <span class="mode-card-inner">
+                  <span class="mode-card-figure" aria-hidden="true"><i></i><i></i></span>
+                  <span class="mode-card-copy"><strong>Pair</strong><small>Two players, one computer</small></span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section" id="nameSection" hidden>
+            <legend>
+              <span class="step-number">03</span>
+              <span id="nameSectionTitle">Your first name</span>
             </legend>
 
             <div class="member-grid" id="memberGrid">
               <label class="member-field">
-                <span>Student 1 <b>required</b></span>
+                <span id="student1Label">Your first name <b>required</b></span>
                 <input type="text" name="student1" maxlength="50" autocomplete="off" placeholder="First name" required>
               </label>
-              <label class="member-field">
-                <span>Student 2 <b>required</b></span>
-                <input type="text" name="student2" maxlength="50" autocomplete="off" placeholder="First name" required>
+              <label class="member-field" id="student2Field" hidden>
+                <span>Player 2 <b>required</b></span>
+                <input type="text" name="student2" maxlength="50" autocomplete="off" placeholder="First name">
               </label>
-              <label class="member-field optional-member is-hidden" data-member="3">
-                <span>Student 3 <i>optional</i></span>
-                <input type="text" name="student3" maxlength="50" autocomplete="off" placeholder="First name">
-              </label>
-              <label class="member-field optional-member is-hidden" data-member="4">
-                <span>Student 4 <i>optional</i></span>
-                <input type="text" name="student4" maxlength="50" autocomplete="off" placeholder="First name">
-              </label>
-            </div>
-
-            <div class="member-actions">
-              <button class="text-button" id="addMemberButton" type="button">+ Add another team member</button>
-              <span class="member-count" id="memberCount">2 of 4 spaces shown</span>
             </div>
           </fieldset>
 
           <div class="registration-actions">
             <p class="form-message" id="formMessage" role="alert" aria-live="polite"></p>
             <button class="button button-primary" type="submit">
-              <span class="button-label">Assign team codename</span>
+              <span class="button-label">Get my codename</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -174,10 +191,10 @@
 
       <section class="screen reveal-screen" id="screenReveal" aria-labelledby="revealTitle" hidden>
         <div class="reveal-panel">
-          <div class="seal-ring" aria-hidden="true">
-            <span>CH</span>
+          <div class="seal-ring has-emblem" aria-hidden="true">
+            <img src="assets/game-ui/snow-leopard-emblem.webp" alt="">
           </div>
-          <p class="protocol protocol-dark">TEAM ASSIGNED</p>
+          <p class="protocol protocol-dark">CODENAME ASSIGNED</p>
           <h2 id="revealTitle">Your emergency codename is</h2>
           <p class="team-name" id="teamName">Suspicious Baursaks</p>
 
@@ -187,8 +204,8 @@
               <strong id="summaryHouse">Baden-Powell</strong>
             </div>
             <div>
-              <span>TEAM</span>
-              <strong id="summaryMembers">3 students</strong>
+              <span>MODE</span>
+              <strong id="summaryMembers">Pair</strong>
             </div>
             <div>
               <span>STATUS</span>
@@ -216,7 +233,7 @@
                 <img id="dashboardHouseShield" src="assets/branding/baden-powell.png" alt="">
               </div>
               <div class="dashboard-team-copy">
-                <span class="dashboard-kicker">EMERGENCY RESPONSE TEAM</span>
+                <span class="dashboard-kicker" id="dashboardKicker">EMERGENCY RESPONSE TEAM</span>
                 <h2 id="missionTitle"><span id="missionTeamName">Suspicious Baursaks</span></h2>
                 <p id="missionHouse">Baden-Powell House</p>
               </div>
@@ -259,16 +276,16 @@
                   </g>
                 </svg>
                 <button class="challenge-tile" type="button" data-challenge="1" aria-label="Challenge 1: Logic">
-                  <span class="tile-number">01</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 13h30v22H9zM14 18h8v8h-8zm12 0h8v4h-8zm0 8h8v4h-8zM14 30h20"/></svg></span><span class="tile-title">LOGIC</span><span class="tile-status">FROZEN</span>
+                  <span class="tile-number">01</span><img class="tile-art" src="assets/game-ui/challenge-01.webp" alt=""><img class="tile-badge" src="assets/game-ui/seals/seal-01.webp" alt=""><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 13h30v22H9zM14 18h8v8h-8zm12 0h8v4h-8zm0 8h8v4h-8zM14 30h20"/></svg></span><span class="tile-title">LOGIC</span><span class="tile-status">FROZEN</span>
                 </button>
                 <button class="challenge-tile" type="button" data-challenge="2" aria-label="Challenge 2: Lost in Almaty">
-                  <span class="tile-number">02</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 36l9-22 9 11 5-7 9 18H8zm13-1 5-10m5 10 3-8M13 32l4-9"/></svg></span><span class="tile-title">LOST IN ALMATY</span><span class="tile-status">FROZEN</span>
+                  <span class="tile-number">02</span><img class="tile-art" src="assets/game-ui/challenge-02.webp" alt=""><img class="tile-badge" src="assets/game-ui/seals/seal-02.webp" alt=""><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 36l9-22 9 11 5-7 9 18H8zm13-1 5-10m5 10 3-8M13 32l4-9"/></svg></span><span class="tile-title">LOST IN ALMATY</span><span class="tile-status">FROZEN</span>
                 </button>
                 <button class="challenge-tile" type="button" data-challenge="3" aria-label="Challenge 3: Secret Message">
-                  <span class="tile-number">03</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 12h30v24H9zM13 17h22M13 22h16M13 27h19M13 32h11"/></svg></span><span class="tile-title">SECRET MESSAGE</span><span class="tile-status">FROZEN</span>
+                  <span class="tile-number">03</span><img class="tile-art" src="assets/game-ui/challenge-03.webp" alt=""><img class="tile-badge" src="assets/game-ui/seals/seal-03.webp" alt=""><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 12h30v24H9zM13 17h22M13 22h16M13 27h19M13 32h11"/></svg></span><span class="tile-title">SECRET MESSAGE</span><span class="tile-status">FROZEN</span>
                 </button>
                 <button class="challenge-tile" type="button" data-challenge="4" aria-label="Challenge 4: Telegram">
-                  <span class="tile-number">04</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 13h34v22H7zM7 14l17 13 17-13M13 31h9m4 0h9"/></svg></span><span class="tile-title">TELEGRAM</span><span class="tile-status">FROZEN</span>
+                  <span class="tile-number">04</span><img class="tile-art" src="assets/game-ui/challenge-04.webp" alt=""><img class="tile-badge" src="assets/game-ui/seals/seal-04.webp" alt=""><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 13h34v22H7zM7 14l17 13 17-13M13 31h9m4 0h9"/></svg></span><span class="tile-title">TELEGRAM</span><span class="tile-status">FROZEN</span>
                 </button>
 
                 <div class="board-centre" aria-label="Emergency control core: this part of the hidden scene is visible from the start">
@@ -279,16 +296,16 @@
                 </div>
 
                 <button class="challenge-tile" type="button" data-challenge="5" aria-label="Challenge 5: Timetable">
-                  <span class="tile-number">05</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 11h30v27H9zM9 18h30M16 8v7m16-7v7M14 23h6m4 0h10M14 28h12m4 0h4M14 33h8m4 0h8"/></svg></span><span class="tile-title">TIMETABLE</span><span class="tile-status">FROZEN</span>
+                  <span class="tile-number">05</span><img class="tile-art" src="assets/game-ui/challenge-05.webp" alt=""><img class="tile-badge" src="assets/game-ui/seals/seal-05.webp" alt=""><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 11h30v27H9zM9 18h30M16 8v7m16-7v7M14 23h6m4 0h10M14 28h12m4 0h4M14 33h8m4 0h8"/></svg></span><span class="tile-title">TIMETABLE</span><span class="tile-status">FROZEN</span>
                 </button>
                 <button class="challenge-tile" type="button" data-challenge="6" aria-label="Challenge 6: Brain Freeze">
-                  <span class="tile-number">06</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M18 38h12M20 34h8M24 7a11 11 0 0 0-7 19c2 2 3 4 3 6h8c0-2 1-4 3-6A11 11 0 0 0 24 7zm0 0v6m-7-3 4 5m10-5-4 5"/></svg></span><span class="tile-title">BRAIN FREEZE</span><span class="tile-status">FROZEN</span>
+                  <span class="tile-number">06</span><img class="tile-art" src="assets/game-ui/challenge-06.webp" alt=""><img class="tile-badge" src="assets/game-ui/seals/seal-06.webp" alt=""><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M18 38h12M20 34h8M24 7a11 11 0 0 0-7 19c2 2 3 4 3 6h8c0-2 1-4 3-6A11 11 0 0 0 24 7zm0 0v6m-7-3 4 5m10-5-4 5"/></svg></span><span class="tile-title">BRAIN FREEZE</span><span class="tile-status">FROZEN</span>
                 </button>
                 <button class="challenge-tile" type="button" data-challenge="7" aria-label="Challenge 7: Frozen Crossword">
-                  <span class="tile-number">07</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 9h30v30H9zM19 9v30M29 9v30M9 19h30M9 29h30"/></svg></span><span class="tile-title">CROSSWORD</span><span class="tile-status">FROZEN</span>
+                  <span class="tile-number">07</span><img class="tile-art" src="assets/game-ui/challenge-07.webp" alt=""><img class="tile-badge" src="assets/game-ui/seals/seal-07.webp" alt=""><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 9h30v30H9zM19 9v30M29 9v30M9 19h30M9 29h30"/></svg></span><span class="tile-title">CROSSWORD</span><span class="tile-status">FROZEN</span>
                 </button>
                 <button class="challenge-tile" type="button" data-challenge="8" aria-label="Challenge 8: Memory">
-                  <span class="tile-number">08</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 9c8 0 14 6 14 14 0 5-3 9-7 12l-7 4-7-4c-4-3-7-7-7-12 0-8 6-14 14-14zm-6 13h12M18 27h12M24 17v15"/></svg></span><span class="tile-title">MEMORY</span><span class="tile-status">FROZEN</span>
+                  <span class="tile-number">08</span><img class="tile-art" src="assets/game-ui/challenge-08.webp" alt=""><img class="tile-badge" src="assets/game-ui/seals/seal-08.webp" alt=""><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 9c8 0 14 6 14 14 0 5-3 9-7 12l-7 4-7-4c-4-3-7-7-7-12 0-8 6-14 14-14zm-6 13h12M18 27h12M24 17v15"/></svg></span><span class="tile-title">MEMORY</span><span class="tile-status">FROZEN</span>
                 </button>
               </div>
 
@@ -314,11 +331,11 @@
               </section>
 
               <div class="mission-toolbar-tools">
-                <button class="dashboard-tool-button" id="fieldKitButton" type="button"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 17h30v21H9zM17 17v-5h14v5M9 25h30M21 22h6v6h-6z"/></svg></span><span><strong>Field Kit</strong><small>Tools</small></span></button>
-                <button class="dashboard-tool-button" id="leaderboardButton" type="button"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 37V25h7v12m6 0V16h7v21m6 0V10h7v27M7 37h37"/></svg></span><span><strong>Leaderboard</strong><small>Live</small></span></button>
+                <button class="dashboard-tool-button" id="fieldKitButton" type="button"><span class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/game-ui/toolkit.webp" alt=""></span><span><strong>Field Kit</strong><small>Tools</small></span></button>
+                <button class="dashboard-tool-button" id="leaderboardButton" type="button"><span class="tool-icon tool-icon-art" aria-hidden="true"><img src="assets/game-ui/leaderboard.webp" alt=""></span><span><strong>Leaderboard</strong><small>Live</small></span></button>
               </div>
 
-              <section class="mission-toolbar-bulletin"><span>BULLETIN</span><p id="emergencyBulletin">Indoor temperature: increasingly character-building.</p></section>
+              <section class="mission-toolbar-bulletin leopard-card" id="leopardCard"><img class="leopard-avatar" src="assets/game-ui/snow-leopard-emblem.webp" alt=""><div class="leopard-copy"><span>THE SNOW LEOPARD SAYS</span><p id="emergencyBulletin">I did not freeze the school.</p></div></section>
 
               <section class="final-route-card mission-toolbar-final" id="finalRouteCard" hidden>
                 <div class="final-route-copy">
@@ -362,7 +379,7 @@
 
       <section class="screen victory-screen" id="screenVictory" aria-labelledby="victoryTitle" hidden>
         <div class="victory-shell">
-          <div class="victory-campus" aria-hidden="true"></div>
+          <div class="victory-campus" aria-hidden="true"><div class="victory-campus-snow"></div></div>
 
           <div class="victory-card">
             <img class="victory-logo" src="assets/branding/charterhouse-logo.png" alt="Charterhouse Almaty">
@@ -377,7 +394,7 @@
               <div><span>SEALS</span><strong>8 / 8</strong></div>
             </div>
 
-            <p class="victory-message">Heating restored to an extravagant 19°C.<br>The snow leopard continues to deny involvement.</p>
+            <div class="victory-leopard"><img class="leopard-avatar" src="assets/game-ui/snow-leopard-emblem.webp" alt=""><p class="victory-message">Heating restored to an extravagant 19°C.<br>The snow leopard continues to deny involvement.</p></div>
 
             <div class="victory-result-reference">
               <span>EMERGENCY RESULT REFERENCE</span>
@@ -462,7 +479,7 @@
       <span>CHARTERHOUSE ALMATY</span>
       <span class="status-copy" id="statusCopy">Emergency system awaiting response.</span>
       <button class="teacher-tools-button" id="teacherDiagnosticsButton" type="button" title="Teacher diagnostics · Ctrl+Alt+D">TEACHER DIAGNOSTICS</button>
-      <span class="demo-badge">PHASE 10A3 · SINGLE-SCREEN GAME SHELL · BUILD 10A3</span>
+      <span class="demo-badge">BUILD 11A1</span>
     </footer>
   </div>
 
@@ -774,7 +791,7 @@
         </section>
 
         <section class="diagnostics-card diagnostics-card-wide diagnostics-technical">
-          <div><span>BUILD</span><strong data-diagnostic-value="build">10A3</strong></div>
+          <div><span>BUILD</span><strong data-diagnostic-value="build">11A1</strong></div>
           <div><span>DEVICE ID</span><strong data-diagnostic-value="device">—</strong></div>
         </section>
       </div>
@@ -801,28 +818,29 @@
     </div>
   </div>
 
-  <script src="js/config.js?v=10A3"></script>
-  <script src="js/state.js?v=10A3"></script>
-  <script src="js/recovery.js?v=10A3"></script>
-  <script src="js/answer-engine.js?v=10A3"></script>
-  <script src="js/sync-queue.js?v=10A3"></script>
-  <script src="js/sync-transport.js?v=10A3"></script>
-  <script src="js/api.js?v=10A3"></script>
-  <script src="js/challenges/registry.js?v=10A3"></script>
-  <script src="js/challenges/challenge-01-logic.js?v=10A3"></script>
-  <script src="js/challenges/challenge-02-almaty.js?v=10A3"></script>
-  <script src="js/challenges/challenge-03-language.js?v=10A3"></script>
-  <script src="js/challenges/challenge-04-telegram.js?v=10A3"></script>
-  <script src="js/challenges/challenge-05-timetable.js?v=10A3"></script>
-  <script src="js/challenges/challenge-06-brain-freeze.js?v=10A3"></script>
-  <script src="js/challenges/challenge-07-crossword.js?v=10A3"></script>
-  <script src="js/challenges/challenge-08-memory.js?v=10A3"></script>
-  <script src="js/field-kit.js?v=10A3"></script>
-  <script src="js/leaderboard.js?v=10A3"></script>
-  <script src="js/pwa.js?v=10A3"></script>
-  <script src="js/diagnostics.js?v=10A3"></script>
-  <script src="js/cooldown.js?v=10A3"></script>
-  <script src="js/final-vault.js?v=10A3"></script>
-  <script src="js/app.js?v=10A3"></script>
+  <script src="js/config.js?v=11A1"></script>
+  <script src="js/state.js?v=11A1"></script>
+  <script src="js/recovery.js?v=11A1"></script>
+  <script src="js/answer-engine.js?v=11A1"></script>
+  <script src="js/sync-queue.js?v=11A1"></script>
+  <script src="js/sync-transport.js?v=11A1"></script>
+  <script src="js/api.js?v=11A1"></script>
+  <script src="js/challenges/registry.js?v=11A1"></script>
+  <script src="js/challenges/challenge-01-logic.js?v=11A1"></script>
+  <script src="js/challenges/challenge-02-almaty.js?v=11A1"></script>
+  <script src="js/challenges/challenge-03-language.js?v=11A1"></script>
+  <script src="js/challenges/challenge-04-telegram.js?v=11A1"></script>
+  <script src="js/challenges/challenge-05-timetable.js?v=11A1"></script>
+  <script src="js/challenges/challenge-06-brain-freeze.js?v=11A1"></script>
+  <script src="js/challenges/challenge-07-crossword.js?v=11A1"></script>
+  <script src="js/challenges/challenge-08-memory.js?v=11A1"></script>
+  <script src="js/field-kit.js?v=11A1"></script>
+  <script src="js/leaderboard.js?v=11A1"></script>
+  <script src="js/pwa.js?v=11A1"></script>
+  <script src="js/diagnostics.js?v=11A1"></script>
+  <script src="js/cooldown.js?v=11A1"></script>
+  <script src="js/final-vault.js?v=11A1"></script>
+  <script src="js/fx.js?v=11A1"></script>
+  <script src="js/app.js?v=11A1"></script>
 </body>
 </html>

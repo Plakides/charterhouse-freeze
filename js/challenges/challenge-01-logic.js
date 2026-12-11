@@ -12,7 +12,7 @@
       bag: "Backpack",
       item: "Book",
       locker: "3",
-      image: "assets/challenge-1/amina-card.png"
+      image: "assets/challenge-1/amina-card.webp"
     }),
     Object.freeze({
       name: "Timur",
@@ -20,7 +20,7 @@
       bag: "Backpack",
       item: "Compass",
       locker: "2",
-      image: "assets/challenge-1/timur-card.png"
+      image: "assets/challenge-1/timur-card.webp"
     }),
     Object.freeze({
       name: "Sofia",
@@ -28,7 +28,7 @@
       bag: "Backpack",
       item: "Book",
       locker: "3",
-      image: "assets/challenge-1/sofia-card.png"
+      image: "assets/challenge-1/sofia-card.webp"
     }),
     Object.freeze({
       name: "Daniyar",
@@ -36,7 +36,7 @@
       bag: "Satchel",
       item: "Compass",
       locker: "3",
-      image: "assets/challenge-1/daniyar-card.png"
+      image: "assets/challenge-1/daniyar-card.webp"
     })
   ]);
 
@@ -111,7 +111,7 @@
           </ol>
 
           <div class="logic-tip">
-            <strong>Team strategy</strong>
+            <strong>Strategy</strong>
             <span>Do not guess. Check one clue at a time and eliminate any student who fails it. Only one student should remain.</span>
           </div>
         </aside>

@@ -9,85 +9,85 @@
       id: "arbat",
       name: "Arbat / Panfilov St",
       short: "Arbat",
-      image: "assets/challenge-2/arbat-panfilov-street.png",
-      x: 12, y: 13
+      image: "assets/challenge-2/arbat-panfilov-street.webp",
+      x: 12, y: 14
     }),
     Object.freeze({
       id: "astana",
       name: "Astana Square",
       short: "Astana Sq",
-      image: "assets/challenge-2/astana-square.png",
-      x: 34, y: 12
+      image: "assets/challenge-2/astana-square.webp",
+      x: 34, y: 14
     }),
     Object.freeze({
       id: "panfilov",
       name: "Panfilov Park",
       short: "Panfilov",
-      image: "assets/challenge-2/panfilov-park.png",
-      x: 57, y: 12
+      image: "assets/challenge-2/panfilov-park.webp",
+      x: 57, y: 14
     }),
     Object.freeze({
       id: "green",
       name: "Green Bazaar",
       short: "Green Bazaar",
-      image: "assets/challenge-2/green-bazaar.png",
-      x: 81, y: 18
+      image: "assets/challenge-2/green-bazaar.webp",
+      x: 81, y: 10
     }),
     Object.freeze({
       id: "stadium",
       name: "Central Stadium",
       short: "Stadium",
-      image: "assets/challenge-2/central-stadium.png",
+      image: "assets/challenge-2/central-stadium.webp",
       x: 10, y: 45
     }),
     Object.freeze({
       id: "republic",
       name: "Republic Square",
       short: "Republic Sq",
-      image: "assets/challenge-2/republic-square.png",
-      x: 31, y: 44
+      image: "assets/challenge-2/republic-square.webp",
+      x: 31, y: 45
     }),
     Object.freeze({
       id: "abai",
       name: "Abai Square",
       short: "Abai Sq",
-      image: "assets/challenge-2/abai-square.png",
-      x: 56, y: 44
+      image: "assets/challenge-2/abai-square.webp",
+      x: 56, y: 45
     }),
     Object.freeze({
       id: "hotel",
       name: "Hotel Kazakhstan",
       short: "Hotel Kazakhstan",
-      image: "assets/challenge-2/hotel-kazakhstan.png",
-      x: 82, y: 44
+      image: "assets/challenge-2/hotel-kazakhstan.webp",
+      x: 82, y: 34
     }),
     Object.freeze({
       id: "botanical",
       name: "Botanical Gardens",
       short: "Botanical",
-      image: "assets/challenge-2/botanical-gardens.png",
-      x: 11, y: 73
+      image: "assets/challenge-2/botanical-gardens.webp",
+      x: 11, y: 76
     }),
     Object.freeze({
       id: "museum",
       name: "Central State Museum",
       short: "State Museum",
-      image: "assets/challenge-2/central-state-museum.png",
-      x: 35, y: 73
+      image: "assets/challenge-2/central-state-museum.webp",
+      x: 35, y: 76
     }),
     Object.freeze({
       id: "koktobe",
       name: "Kok Tobe",
       short: "Kok Tobe",
-      image: "assets/challenge-2/kok-tobe.png",
-      x: 81, y: 72
+      image: "assets/challenge-2/kok-tobe.webp",
+      x: 81, y: 59
     }),
     Object.freeze({
       id: "medeu",
       name: "Medeu",
       short: "Medeu",
-      image: "assets/challenge-2/medeu.png",
-      x: 81, y: 87
+      image: "assets/challenge-2/medeu.webp",
+      x: 81, y: 85
     })
   ]);
 
@@ -139,7 +139,7 @@
     "Turn RIGHT. Travel SOUTH one road to the tall city landmark.",
     "The road straight ahead is CLOSED BY ICE. Do not reverse. Turn RIGHT instead and travel one road.",
     "You have been here before. Do NOT use the road from Step 1. Take the diagonal road heading SOUTH-WEST.",
-    "Leave the museum heading EAST towards the mountains. Continue to the next mountain landmark.",
+    "Leave the museum heading EAST. Travel one road to the next landmark.",
     "Face SOUTH. Follow the mountain road to the final location."
   ]);
 
@@ -573,6 +573,7 @@
       }
 
       cooldown?.start(teamId, challengeId);
+      window.FREEZE_FX?.wrong(container.querySelector(".almaty-route-actions"));
 
       message.classList.remove("is-success");
       message.classList.add("is-penalty");

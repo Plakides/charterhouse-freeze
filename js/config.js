@@ -3,8 +3,8 @@
 
   window.FREEZE_CONFIG = Object.freeze({
     GAME_TITLE: "The Great Charterhouse Freeze",
-    MIN_TEAM_SIZE: 2,
-    MAX_TEAM_SIZE: 4,
+    MIN_TEAM_SIZE: 1,
+    MAX_TEAM_SIZE: 2,
 
     // V2 foundation: gameplay state is authoritative on this device.
     MODE: "offline-first",

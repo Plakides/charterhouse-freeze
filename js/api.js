@@ -101,8 +101,22 @@
     return values[value % values.length];
   }
 
-  function generateTeamName() {
-    return `${choose(adjectives)} ${choose(nouns)}`;
+  // Solo players get a singular codename ("Frosty Marmot"), pairs a plural one.
+  const soloNouns = Object.freeze([
+    "Baursak", "Snow Leopard", "Eagle", "Explorer", "Teapot", "Compass",
+    "Mountaineer", "Detective", "Penguin", "Alchemist", "Yurt", "Raven",
+    "Nomad", "Codebreaker", "Lantern", "Yeti", "Fox", "Marmot",
+    "Icicle", "Sherlock", "Trailblazer", "Khan", "Falcon", "Mitten",
+    "Glacier", "Riddler", "Wolf", "Pioneer", "Snowball", "Archivist",
+    "Scout", "Keymaster", "Mapmaker", "Voyager", "Inventor", "Guardian",
+    "Clue Hunter", "Icebreaker", "Owl", "Pathfinder", "Samovar", "Alpinist",
+    "Puzzle Master", "Emergency Biscuit", "Frost Ranger", "Vault Hunter",
+    "Mountain Goat", "Secret Agent"
+  ]);
+
+  function generateTeamName(playerCount) {
+    const pool = Number(playerCount) === 1 ? soloNouns : nouns;
+    return `${choose(adjectives)} ${choose(pool)}`;
   }
 
   function normaliseStudents(values) {
@@ -117,12 +131,12 @@
     }
 
     if (
-      students.length < Number(config.MIN_TEAM_SIZE || 2) ||
-      students.length > Number(config.MAX_TEAM_SIZE || 4)
+      students.length < Number(config.MIN_TEAM_SIZE || 1) ||
+      students.length > Number(config.MAX_TEAM_SIZE || 2)
     ) {
       throw new FreezeApiError(
         "INVALID_TEAM_SIZE",
-        "Teams must contain between two and four students."
+        "Enter one name to play solo, or two names to play as a pair."
       );
     }
 
@@ -130,7 +144,7 @@
     if (new Set(lowered).size !== lowered.length) {
       throw new FreezeApiError(
         "DUPLICATE_STUDENT",
-        "Each team member should only be entered once."
+        "Enter two different names."
       );
     }
 
@@ -185,7 +199,7 @@
     const team = {
       teamId: `CF-${randomString(8)}`,
       token: randomString(32),
-      teamName: generateTeamName(),
+      teamName: generateTeamName(students.length),
       house,
       houseName: houseNames[house],
       students,

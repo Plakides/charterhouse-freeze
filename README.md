@@ -1621,3 +1621,45 @@ Specific changes:
 - desktop and 1204×680 use the same readable information hierarchy
 
 No answers, cooldowns, seals, persistence, offline behavior or FINISH logic changed.
+
+
+# Build 11A1 — solo/pair play, large-monitor layout, artwork and effects
+
+Phase 10 is frozen. No puzzle answers, validation, cooldowns, seals, sync
+events or FINISH logic changed in this build.
+
+## Fixes
+- Lost in Almaty: map re-spaced so every landmark label is visible (Kok Tobe
+  was hidden behind Medeu); right-hand column labels sit beside the landmark.
+- Lost in Almaty step 7 reworded: "Leave the museum heading EAST. Travel one
+  road to the next landmark."
+- Header date now reads December 2026.
+- Images converted to WebP and the embedded scene bitmaps re-encoded: the
+  offline download drops from about 27 MB to about 4 MB.
+- Service-worker cache renamed `charterhouse-freeze-static-11A1`.
+
+## Solo or pair
+- Registration asks for House, then Solo or Pair, then one or two first names.
+- `MIN_TEAM_SIZE` is 1 and `MAX_TEAM_SIZE` is 2 (config, app and local API).
+- Solo players get a singular codename and "EMERGENCY RESPONSE AGENT".
+- Challenge copy no longer assumes a team.
+
+## Large monitors (`js/hd.js`, `css/v11.css`)
+- At 1600×850 and above the whole interface is scaled up to fill the screen.
+  Smaller viewports keep the Phase 10 layout.
+- Mission board is a 16:9 scene with a side panel: progress, large seal tray,
+  tools and the snow leopard.
+- Logic shows the four full evidence cards with clues down the side.
+- Telegram, Timetable, Brain Freeze and Memory fill the stage.
+
+## Artwork, celebration and sound (`js/fx.js`)
+- Challenge artwork on frozen tiles, gold badges on recovered tiles, gold
+  seal medallions in the tray, artwork on the Field Kit / Leaderboard buttons.
+- Solving a challenge: ice shatters, the seal flies to the tray, a chime plays.
+- Wrong answers buzz and shake. The vault and the victory screen have their
+  own sounds; victory also thaws the campus and fires confetti.
+- Falling snow on the start screen.
+- The snow leopard comments on progress in place of the old bulletin.
+- All sound is synthesised in the browser (no audio files). The Sound on/off
+  button in the header is remembered per browser.
+- Effects respect `prefers-reduced-motion` and can never block gameplay.

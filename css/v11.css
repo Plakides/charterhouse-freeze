@@ -1,0 +1,504 @@
+/* ==========================================================================
+   Build 11A1 — large-monitor scaling, solo/pair registration, artwork,
+   celebration effects. Loaded last; earlier stylesheets are untouched apart
+   from viewport-height variables.
+   ========================================================================== */
+
+html.is-hd body { zoom: var(--hd-zoom, 1); }
+
+/* --------------------------------------------------------------------------
+   Large monitors: challenge shell
+   -------------------------------------------------------------------------- */
+html.is-hd .challenge-stage { grid-template-rows: auto minmax(0, 1fr) auto; }
+html.is-hd .challenge-heading { height: auto; min-height: 62px; align-items: center; }
+html.is-hd .challenge-heading-copy > p:last-child { margin-top: 4px; font-size: 11px; line-height: 1.3; }
+html.is-hd .challenge-answer-copy p { font-size: 8px; }
+html.is-hd .challenge-message { font-size: 10px; }
+html.is-hd .challenge-mini-status span { font-size: 7px; }
+
+/* Puzzles that used to sit in a narrow column now fill the stage and are
+   enlarged again, because they have room to spare. */
+html.is-hd .telegram-puzzle,
+html.is-hd .timetable-puzzle,
+html.is-hd .brain-freeze-puzzle { width: 100%; max-width: none; margin: 0; zoom: 1.3; }
+html.is-hd .brain-freeze-puzzle { zoom: 1.45; }
+
+/* ==========================================================================
+   ALL SCREEN SIZES
+   ========================================================================== */
+
+/* ---- Solo / pair picker ------------------------------------------------- */
+.mode-grid {
+  max-width: 620px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.mode-card { position: relative; display: block; cursor: pointer; }
+.mode-card input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.mode-card-inner {
+  min-height: 84px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.62);
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease, transform .15s ease;
+}
+.mode-card:hover .mode-card-inner { transform: translateY(-2px); border-color: rgba(9,33,64,.34); }
+.mode-card input:checked + .mode-card-inner {
+  border-color: var(--ch-navy);
+  background: #fff;
+  box-shadow: inset 0 5px 0 var(--ch-pink), 0 12px 28px rgba(9,33,64,.10);
+}
+.mode-card input:focus-visible + .mode-card-inner { outline: 2px solid var(--ch-pink); outline-offset: 3px; }
+.mode-card-figure { display: flex; align-items: flex-end; gap: 5px; flex: none; }
+.mode-card-figure i {
+  width: 22px;
+  height: 36px;
+  display: block;
+  border-radius: 11px 11px 5px 5px;
+  background:
+    radial-gradient(circle at 50% 8px, var(--ch-navy) 0 7px, transparent 7.6px),
+    linear-gradient(var(--ch-navy), var(--ch-navy)) center bottom / 100% 17px no-repeat;
+}
+.mode-card-copy strong { display: block; color: var(--ch-navy); font-family: var(--serif); font-size: 22px; line-height: 1.1; }
+.mode-card-copy small { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; }
+#nameSection[hidden], #student2Field[hidden] { display: none !important; }
+
+/* ---- Sound toggle ------------------------------------------------------- */
+.sound-toggle {
+  appearance: none;
+  margin-left: 6px;
+  padding: 6px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(9,33,64,.22);
+  border-radius: 999px;
+  background: rgba(255,255,255,.66);
+  color: var(--ch-navy);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sound-toggle:hover { background: #fff; }
+.sound-toggle-icon {
+  width: 14px;
+  height: 12px;
+  background: var(--ch-navy);
+  clip-path: polygon(0 30%, 34% 30%, 72% 0, 72% 100%, 34% 70%, 0 70%);
+}
+.sound-toggle.is-muted { color: #8a6a73; }
+.sound-toggle.is-muted .sound-toggle-icon { background: #b98f99; }
+
+/* ---- Snow leopard ------------------------------------------------------- */
+.leopard-avatar {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff, 0 4px 10px rgba(9,33,64,.26);
+}
+.leopard-card { display: flex; align-items: center; gap: 8px; }
+.leopard-copy { min-width: 0; }
+.mission-toolbar-bulletin .leopard-copy > span { color: #93606b; font-size: 6px; font-weight: 900; letter-spacing: .10em; }
+.leopard-card.is-talking .leopard-avatar { animation: leopard-nod .8s ease; }
+.leopard-card.is-talking .leopard-copy p { animation: leopard-say .5s ease; }
+@keyframes leopard-nod {
+  0%, 100% { transform: none; }
+  25% { transform: rotate(-9deg) scale(1.1); }
+  60% { transform: rotate(7deg) scale(1.06); }
+}
+@keyframes leopard-say {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+.snow-leopard-note.has-avatar { padding-left: 6px; gap: 10px; }
+.snow-leopard-note.has-avatar .leopard-avatar { width: 40px; height: 40px; }
+.seal-ring.has-emblem { width: 104px; height: 104px; padding: 0; overflow: hidden; }
+.seal-ring.has-emblem img { width: 100%; height: 100%; display: block; }
+.victory-leopard { margin: 4px 0 0; display: flex; align-items: center; justify-content: center; gap: 14px; text-align: left; }
+.victory-leopard .leopard-avatar { width: 58px; height: 58px; }
+.victory-leopard .victory-message { margin: 0; }
+
+/* ---- Field Kit / Leaderboard button artwork ---------------------------- */
+.dashboard-tool-button .tool-icon-art { padding: 0 !important; overflow: hidden; border: 0; border-radius: 7px; background: none; }
+.dashboard-tool-button .tool-icon-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+/* ---- Board tile artwork ------------------------------------------------- */
+.challenge-tile .tile-icon { display: none; }
+.challenge-tile .tile-art {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 43%;
+  height: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.8), 0 10px 26px rgba(9,33,64,.30);
+  pointer-events: none;
+  transition: transform .2s ease, opacity .35s ease;
+}
+.challenge-tile:hover .tile-art,
+.challenge-tile:focus-visible .tile-art { transform: translate(-50%, -52%) scale(1.07); }
+.challenge-tile.is-revealing .tile-art,
+.challenge-tile.is-revealed .tile-art { opacity: 0; }
+.challenge-tile .tile-badge {
+  position: absolute;
+  z-index: 3;
+  top: 7%;
+  right: 3%;
+  width: 17%;
+  max-width: 84px;
+  min-width: 34px;
+  opacity: 0;
+  transform: scale(.3) rotate(-25deg);
+  filter: drop-shadow(0 5px 9px rgba(9,33,64,.4));
+  pointer-events: none;
+  transition: opacity .4s ease .5s, transform .5s cubic-bezier(.2,1.5,.4,1) .5s;
+}
+.challenge-tile.is-revealed .tile-badge { opacity: 1; transform: none; }
+
+/* ---- Recovered seal tray ------------------------------------------------ */
+.mission-toolbar-seals .seal-grid .seal-slot {
+  width: auto;
+  height: auto;
+  padding: 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.seal-medal {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.seal-slot.is-recovered .seal-medal,
+.fx-fly-seal {
+  color: var(--ch-navy);
+  background: radial-gradient(circle at 34% 28%, #fffdf5 0 28%, #f7ebc9 60%, #e4cb8c 100%);
+  box-shadow: 0 0 0 2px #d2ad62, 0 0 0 3.5px #7c5c22, 0 4px 10px rgba(9,33,64,.28);
+}
+.seal-medal svg,
+.fx-fly-seal svg {
+  width: 62%;
+  height: 62%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.seal-medal img { width: 100%; height: 100%; display: block; border-radius: 50%; opacity: .78; }
+.seal-medal .seal-slot-number {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #fff;
+  border-radius: 999px;
+  background: var(--ch-navy);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.mission-toolbar-seals .seal-slot-label { display: none; }
+.seal-slot.is-arriving .seal-medal { opacity: .12; }
+.seal-slot.is-new .seal-medal { animation: seal-land 1.2s cubic-bezier(.2,1.4,.4,1); }
+@keyframes seal-land {
+  0% { transform: scale(1.7); box-shadow: 0 0 0 2px #d2ad62, 0 0 0 3.5px #7c5c22, 0 0 0 0 rgba(210,173,98,.9); }
+  45% { transform: scale(.9); }
+  100% { transform: none; box-shadow: 0 0 0 2px #d2ad62, 0 0 0 3.5px #7c5c22, 0 0 0 26px rgba(210,173,98,0); }
+}
+
+/* ---- Celebration effects ------------------------------------------------ */
+.challenge-tile:has(.fx-shatter) { overflow: visible; z-index: 6; }
+.fx-shatter { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.fx-shatter i {
+  position: absolute;
+  width: var(--size, 20px);
+  height: var(--size, 20px);
+  background: linear-gradient(135deg, rgba(255,255,255,.98), rgba(168,205,224,.9));
+  clip-path: polygon(50% 0, 100% 38%, 72% 100%, 18% 82%, 0 30%);
+  animation: fx-shard 1s cubic-bezier(.15,.7,.3,1) both;
+}
+@keyframes fx-shard {
+  from { opacity: 1; transform: translate(0,0) rotate(0) scale(1); }
+  to { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.25); }
+}
+.freeze-board.fx-flash { animation: fx-flash .7s ease; }
+@keyframes fx-flash {
+  0%, 100% { filter: none; }
+  18% { filter: brightness(1.35) saturate(1.15); }
+}
+.fx-fly-seal {
+  position: fixed;
+  z-index: 9000;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.fx-shake { animation: fx-shake .5s ease; }
+@keyframes fx-shake {
+  0%, 100% { transform: none; }
+  18% { transform: translateX(-9px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-6px); }
+  72% { transform: translateX(4px); }
+}
+#screenStart .hero { position: relative; }
+#screenStart .hero > .hero-copy,
+#screenStart .hero > .hero-visual { position: relative; z-index: 2; }
+.fx-snow { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.fx-confetti { position: fixed; inset: 0; z-index: 8900; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---- Victory thaw ------------------------------------------------------- */
+.victory-campus-snow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: url("../assets/game/final-scene-snowy.svg") center / cover no-repeat;
+}
+#screenVictory.fx-thaw .victory-campus-snow { animation: fx-thaw 4.5s ease both; }
+#screenVictory.fx-thaw .victory-card { animation: fx-card-in .9s cubic-bezier(.2,.9,.3,1) .5s both; }
+@keyframes fx-thaw {
+  0%, 25% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes fx-card-in {
+  from { opacity: 0; transform: translateY(26px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-shatter, .fx-fly-seal, .fx-snow, .fx-confetti { display: none !important; }
+  .seal-slot.is-new .seal-medal,
+  .leopard-card.is-talking .leopard-avatar,
+  .leopard-card.is-talking .leopard-copy p,
+  #screenVictory.fx-thaw .victory-campus-snow,
+  #screenVictory.fx-thaw .victory-card { animation: none; }
+}
+
+/* ==========================================================================
+   LARGE MONITORS ONLY
+   ========================================================================== */
+
+/* ---- Mission board: 16:9 scene with a proper side panel ----------------- */
+html.is-hd .dashboard-main {
+  grid-template-columns: minmax(0, 1fr) 372px;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+}
+html.is-hd .mission-board-panel {
+  grid-row: 1;
+  grid-column: 1;
+  container-type: size;
+  grid-template-rows: auto auto auto;
+  justify-items: center;
+  align-content: center;
+}
+html.is-hd .mission-board-panel > * { width: min(100cqw, calc((100cqh - 72px) * 16 / 9)); }
+html.is-hd .freeze-board { height: auto; aspect-ratio: 16 / 9; }
+html.is-hd .board-heading-row h3 { font-size: 26px; }
+html.is-hd .board-instruction { margin-top: 6px; font-size: 10px; }
+html.is-hd .tile-title { font-size: 15px; }
+html.is-hd .tile-status { font-size: 8px; }
+
+html.is-hd .mission-toolbar {
+  grid-row: 1;
+  grid-column: 2;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+html.is-hd .mission-toolbar-status,
+html.is-hd .mission-toolbar-seals,
+html.is-hd .mission-toolbar-bulletin,
+html.is-hd .mission-toolbar-final { height: auto; }
+html.is-hd .mission-toolbar-status { padding: 12px 14px; grid-template-rows: auto 7px; gap: 9px; }
+html.is-hd .mission-toolbar-status .mission-live { font-size: 10px; }
+html.is-hd .mission-toolbar-status-copy strong { font-size: 28px; }
+html.is-hd .mission-toolbar-status-copy small { font-size: 9px; }
+html.is-hd .mission-toolbar-status .status-meter { height: 7px; }
+
+html.is-hd .mission-toolbar-seals { padding: 12px 14px 14px; grid-template-columns: 1fr; gap: 12px; }
+html.is-hd .mission-toolbar-label { font-size: 9px; }
+html.is-hd .mission-toolbar-seals .seal-grid { grid-template-columns: repeat(4, 1fr); gap: 14px 6px; }
+html.is-hd .seal-medal { width: 60px; height: 60px; }
+html.is-hd .mission-toolbar-seals .seal-slot-label {
+  display: block;
+  margin-top: 3px;
+  color: #496779;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+html.is-hd .seal-slot.is-pending .seal-slot-label { color: rgba(9,33,64,.38); }
+html.is-hd .seal-medal .seal-slot-number { right: -8px; bottom: -5px; min-width: 25px; height: 25px; border-width: 2px; font-size: 15px; }
+
+html.is-hd .mission-toolbar-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+html.is-hd .mission-toolbar-tools .dashboard-tool-button { min-width: 0; width: 100%; height: 62px; min-height: 62px; padding: 8px 10px; grid-template-columns: 42px 1fr; gap: 10px; }
+html.is-hd .mission-toolbar-tools .tool-icon { width: 42px; height: 42px; }
+html.is-hd .mission-toolbar-tools .dashboard-tool-button strong { font-size: 14px; }
+html.is-hd .mission-toolbar-tools .dashboard-tool-button small { font-size: 8px; }
+
+html.is-hd .leopard-card { padding: 14px; align-items: center; gap: 14px; overflow: visible; }
+html.is-hd .leopard-card .leopard-avatar { width: 78px; height: 78px; box-shadow: 0 0 0 3px #fff, 0 8px 18px rgba(9,33,64,.26); }
+html.is-hd .mission-toolbar-bulletin .leopard-copy > span { font-size: 8px; }
+html.is-hd .mission-toolbar-bulletin .leopard-copy p {
+  margin: 5px 0 0;
+  color: var(--ch-navy);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.25;
+  white-space: normal;
+  overflow: visible;
+}
+
+html.is-hd .mission-toolbar-final { padding: 12px 14px; border-color: rgba(211,147,160,.8); background: #fff; }
+html.is-hd .mission-toolbar-final .final-route-copy { display: grid; gap: 6px; }
+html.is-hd .mission-toolbar-final .final-route-copy strong { display: block; color: #93606b; font-size: 10px; letter-spacing: .12em; }
+html.is-hd .mission-toolbar-final .final-route-copy p { display: block; margin: 0; color: var(--muted); font-size: 11px; }
+html.is-hd .mission-toolbar-final .button { width: 100%; min-height: 50px; font-size: 13px; justify-content: center; }
+
+/* ---- Challenge 1: full evidence cards, clues down the side -------------- */
+html.is-hd .logic-puzzle { grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 10px; }
+html.is-hd .logic-clue-board { grid-row: 1; grid-column: 1; padding: 14px; grid-template-columns: 1fr; align-content: start; align-items: start; gap: 12px; }
+html.is-hd .logic-clue-heading span { font-size: 8px; }
+html.is-hd .logic-clue-heading strong { font-size: 22px; }
+html.is-hd .logic-clues { grid-template-columns: 1fr; gap: 8px; }
+html.is-hd .logic-clues li { min-height: 62px; padding: 10px; grid-template-columns: 30px 1fr; gap: 10px; }
+html.is-hd .logic-clue-icon { width: 28px; height: 28px; font-size: 10px; }
+html.is-hd .logic-clues p { font-size: 14px; line-height: 1.3; }
+html.is-hd .logic-tip { margin: 0; padding: 10px; display: grid; gap: 4px; font-size: 11px; line-height: 1.35; }
+html.is-hd .logic-scene { grid-row: 1; grid-column: 2; padding: 10px 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
+html.is-hd .logic-brief { margin-bottom: 8px; font-size: 11px; white-space: normal; }
+html.is-hd .logic-suspects { height: auto; min-height: 0; gap: 10px; }
+html.is-hd .logic-suspect { min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+html.is-hd .logic-suspect-meta { display: none; }
+html.is-hd .logic-suspect-select { background: #eef3f6; }
+html.is-hd .logic-student-card { object-fit: contain; object-position: center; }
+html.is-hd .logic-nameplate { display: none; }
+html.is-hd .logic-suspect-actions { padding: 6px; gap: 6px; }
+html.is-hd .logic-suspect-actions button { min-height: 28px; font-size: 10px; }
+
+/* ---- Challenge 2 --------------------------------------------------------- */
+html.is-hd .almaty-directions p { font-size: 12px; line-height: 1.3; }
+html.is-hd .almaty-dispatch-heading p { font-size: 11px; }
+html.is-hd .almaty-landmark span { font-size: 9px; }
+html.is-hd .almaty-route-chip { font-size: 10px; }
+html.is-hd .almaty-route-message { font-size: 11px; }
+
+/* ---- Challenge 7 --------------------------------------------------------- */
+html.is-hd .crossword-grid { --crossword-cell: 23px; }
+html.is-hd .crossword-clue { padding: 6px 4px; grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px; }
+html.is-hd .crossword-clue > b { width: 22px; height: 22px; font-size: 9px; }
+html.is-hd .crossword-clue > span { font-size: 12.5px; line-height: 1.25; }
+html.is-hd .crossword-clue > small { font-size: 9px; }
+html.is-hd .crossword-extraction-copy strong { font-size: 13px; }
+html.is-hd .crossword-extraction-copy p { font-size: 10px; }
+
+/* ---- Challenge 8 --------------------------------------------------------- */
+html.is-hd .memory-intro-shell,
+html.is-hd .memory-observation-shell,
+html.is-hd .memory-questions-shell { width: 100%; max-width: none; margin: 0; zoom: 1.25; }
+
+/* ---- Fixes after first large-monitor pass -------------------------------- */
+
+/* Challenge 2 (all sizes): the right-hand column of the map carries its
+   labels at the side, so no label can hide behind the next landmark. */
+.almaty-landmark[data-landmark="green"] > span,
+.almaty-landmark[data-landmark="hotel"] > span,
+.almaty-landmark[data-landmark="koktobe"] > span,
+.almaty-landmark[data-landmark="medeu"] > span {
+  position: absolute;
+  right: calc(100% - 4px);
+  top: 50%;
+  margin: 0;
+  max-width: none;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+.almaty-blocked-badge { left: 88%; top: 46.5%; }
+
+/* Challenge 8 (all sizes): keep the mitten label readable. */
+.memory-evidence > strong,
+.memory-evidence > small { position: relative; z-index: 2; }
+.memory-mitten { margin-bottom: 14px; }
+
+/* Memory phases without an answer bar keep the full heading visible. */
+html.is-hd .challenge-stage:has(.memory-challenge-content.is-memory-intro),
+html.is-hd .challenge-stage:has(.memory-challenge-content.is-memory-observe),
+html.is-hd .challenge-stage:has(.memory-challenge-content.is-memory-review) { grid-template-rows: auto minmax(0, 1fr); }
+
+/* Challenge 1: use the whole stage and give the cards the height. */
+html.is-hd .logic-puzzle { width: 100%; max-width: none; margin: 0; }
+html.is-hd .logic-scene { grid-template-rows: auto minmax(0, 1fr); }
+html.is-hd .logic-brief { display: none; }
+html.is-hd .logic-key-icon { display: none; }
+html.is-hd .logic-scene-heading { min-height: 0; margin-bottom: 8px; }
+html.is-hd .logic-clues li { min-height: 54px; padding: 8px 10px; }
+html.is-hd .logic-clues p { font-size: 13.5px; }
+html.is-hd .logic-tip span { font-size: 10.5px; }
+html.is-hd .memory-questions-shell { zoom: 1.1; }
+
+/* ---- Victory: whole result card always visible ---------------------------- */
+html.is-hd .site-shell:has(#screenVictory:not([hidden])) .brand-bar { height: 56px; min-height: 56px; }
+html.is-hd .site-shell:has(#screenVictory:not([hidden])) .brand-bar img { max-height: 44px; width: auto; }
+html.is-hd #screenVictory { height: calc(var(--vh100, 100vh) - 56px); min-height: 0; overflow: hidden; }
+html.is-hd .victory-shell { height: 100%; min-height: 0; padding: 14px 24px; }
+html.is-hd .victory-card { width: min(700px, 100%); padding: 22px 44px 24px; }
+html.is-hd .victory-logo { width: 220px; margin-bottom: 8px; }
+html.is-hd .victory-card h2 { font-size: 54px; }
+html.is-hd .victory-team { margin-top: 12px; font-size: 28px; }
+html.is-hd .victory-house { margin-bottom: 14px; font-size: 11px; }
+html.is-hd .victory-stats { margin-bottom: 14px; }
+html.is-hd .victory-stats > div { padding: 10px; }
+html.is-hd .victory-stats span { font-size: 9px; }
+html.is-hd .victory-stats strong { font-size: 30px; }
+html.is-hd .victory-message { font-size: 13px; }
+html.is-hd .victory-result-reference { margin-top: 14px; }
+
+/* ---- Final vault: larger route clues -------------------------------------- */
+html.is-hd .final-route-builder { zoom: 1.22; }
+
+/* ---- Mission side panel when the vault card is showing -------------------- */
+html.is-hd .mission-toolbar:has(#finalRouteCard:not([hidden])) .leopard-card .leopard-avatar { width: 58px; height: 58px; }
+html.is-hd .mission-toolbar:has(#finalRouteCard:not([hidden])) .leopard-card { padding: 10px 14px; }
+html.is-hd .mission-toolbar:has(#finalRouteCard:not([hidden])) .mission-toolbar-status { padding: 9px 14px; }
+html.is-hd .mission-toolbar-final .final-route-copy p { display: none; }
+html.is-hd .mission-toolbar-final .button { animation: vault-ready-pulse 1.6s ease-in-out infinite; }
+@keyframes vault-ready-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(211,147,160,.7); }
+  50% { box-shadow: 0 0 0 12px rgba(211,147,160,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.is-hd .mission-toolbar-final .button { animation: none; }
+}

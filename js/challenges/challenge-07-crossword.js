@@ -409,13 +409,13 @@
             role="status"
             aria-live="polite"
           >
-            Start with whichever clues your team recognises first.
+            Start with whichever clues you recognise first.
           </p>
         </section>
 
         <aside class="crossword-side">
           <section class="crossword-side-card">
-            <span>TEAM STRATEGY</span>
+            <span>STRATEGY</span>
             <h3>Use the crossings</h3>
             <p>
               Do not wait for one difficult clue. Solve the familiar school or
@@ -436,7 +436,7 @@
             <span>CHECKING</span>
             <h3>No clue-by-clue answers</h3>
             <p>
-              The crossword never turns letters red or green. Your team must
+              The crossword never turns letters red or green. You must
               decide when the grid makes sense.
             </p>
           </section>

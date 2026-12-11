@@ -246,10 +246,10 @@
         <aside class="brain-freeze-side">
           <section class="brain-freeze-brief">
             <span>MISSION BRIEF</span>
-            <h3>Split the work</h3>
+            <h3>Four small puzzles</h3>
             <p>
-              Each panel can be solved independently. Give one panel to each
-              teammate, then combine your four answers.
+              Each panel can be solved on its own. Solve them in any order,
+              then combine your four answers.
             </p>
 
             <ol>
@@ -265,7 +265,7 @@
             <h3>No panel checks</h3>
             <p>
               The system will not tell you whether A, B, C or D is correct.
-              Check your team’s reasoning before submitting the final code.
+              Check your reasoning before submitting the final code.
             </p>
           </section>
 
