@@ -258,7 +258,7 @@
 
           <div class="secret-slots-heading">
             <span>DECODER RAIL</span>
-            <strong>Position determines which letter to take</strong>
+            <strong>Take the numbered letter from each card. Type the six letters below.</strong>
           </div>
 
           <div class="secret-slots" data-secret-slots>

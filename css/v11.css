@@ -502,3 +502,96 @@ html.is-hd .mission-toolbar-final .button { animation: vault-ready-pulse 1.6s ea
 @media (prefers-reduced-motion: reduce) {
   html.is-hd .mission-toolbar-final .button { animation: none; }
 }
+
+/* ==========================================================================
+   Build 11A3
+   ========================================================================== */
+
+/* ---- Challenge 3: readable transmissions, glossary, cards and decoder ---- */
+html.is-hd .secret-message-puzzle { grid-template-rows: 38px 142px minmax(0, 1fr); gap: 6px; }
+html.is-hd .secret-briefing-heading > span { font-size: 8px; }
+html.is-hd .secret-briefing-heading h3 { font-size: 20px; }
+html.is-hd .secret-workflow { grid-template-columns: repeat(4, 150px); gap: 6px; }
+html.is-hd .secret-workflow span { min-height: 30px; padding: 4px 8px; font-size: 11px; }
+html.is-hd .secret-workflow b { width: 21px; height: 21px; font-size: 10px; }
+
+html.is-hd .secret-note { padding: 9px 12px; }
+html.is-hd .secret-note header span,
+html.is-hd .secret-note header strong { font-size: 9px; }
+html.is-hd .secret-note blockquote { margin: 6px 0 8px; font-size: 21px; line-height: 1.22; }
+html.is-hd .secret-glossary { gap: 5px; }
+html.is-hd .secret-glossary span { padding: 4px 8px; font-size: 13px; line-height: 1.15; }
+html.is-hd .secret-glossary span b { font-size: 13px; }
+html.is-hd .secret-operator-note { margin-top: 6px; padding: 7px 9px; font-size: 13px; line-height: 1.25; }
+html.is-hd .secret-operator-note b { font-size: 9px; }
+
+html.is-hd .secret-card-workbench {
+  position: relative;
+  padding: 7px 10px 9px;
+  grid-template-rows: 30px 76px 20px minmax(0, 1fr);
+  gap: 4px;
+}
+html.is-hd .secret-extraction-console.is-manual { display: none; }
+html.is-hd .secret-section-heading > p { display: none; }
+html.is-hd .secret-section-heading h3 { font-size: 20px; }
+html.is-hd .secret-section-heading > div > span { font-size: 8px; }
+html.is-hd .secret-workbench-actions { position: absolute; top: 7px; right: 10px; margin: 0; gap: 6px; }
+html.is-hd .secret-workbench-actions .button { min-height: 28px; padding: 4px 12px; font-size: 10px; }
+
+html.is-hd .secret-card-bank { height: 76px; padding: 4px; gap: 6px; }
+html.is-hd .secret-card { height: 66px; padding: 6px 8px; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; }
+html.is-hd .secret-card-seal { width: 30px; height: 30px; font-size: 11px; }
+html.is-hd .secret-card-copy > strong { font-size: 13px; }
+html.is-hd .secret-card code { margin-top: 5px; gap: 4px; }
+html.is-hd .secret-card code b { min-width: 25px; height: 27px; font-size: 15px; }
+
+html.is-hd .secret-slots-heading { font-size: 9px; }
+html.is-hd .secret-slots-heading strong { font-size: 12px; }
+html.is-hd .secret-slots { height: auto; min-height: 0; gap: 6px; }
+html.is-hd .secret-slot { height: 100%; padding: 6px; grid-template-rows: 22px minmax(0, 1fr) 32px; gap: 4px; }
+html.is-hd .secret-slot-position { font-size: 10px; gap: 6px; }
+html.is-hd .secret-slot-position b { width: 22px; height: 22px; font-size: 11px; }
+html.is-hd .secret-slot-card > span { font-size: 11px; }
+html.is-hd .secret-card.is-compact { padding: 4px 6px; grid-template-columns: 26px minmax(0, 1fr); gap: 6px; }
+html.is-hd .secret-card.is-compact .secret-card-seal { width: 24px; height: 24px; font-size: 9px; }
+html.is-hd .secret-card.is-compact .secret-card-copy > strong { font-size: 12px; }
+html.is-hd .secret-card.is-compact code b { min-width: 22px; height: 24px; font-size: 14px; }
+html.is-hd .secret-take { min-height: 32px; padding: 3px 6px; font-size: 12px; gap: 8px; }
+html.is-hd .secret-take b { min-width: 26px; height: 26px; font-size: 16px; }
+
+/* ---- Challenge 7: landscape grid with large cells ------------------------ */
+html.is-hd .crossword-console { grid-template-columns: auto minmax(0, 1fr) 170px; }
+html.is-hd .crossword-grid { --crossword-cell: 38px; padding: 6px; }
+html.is-hd .crossword-cell input { font-size: 21px; }
+html.is-hd .crossword-clue-number { font-size: 9px; }
+html.is-hd .crossword-extraction-number { font-size: 10px; }
+html.is-hd .crossword-clues-panel { gap: 8px; }
+
+/* Challenge 3: the decorative briefing strip gives its height to the notes. */
+html.is-hd .secret-briefing { display: none; }
+html.is-hd .secret-message-puzzle { grid-template-rows: 172px minmax(0, 1fr); }
+html.is-hd .secret-card-workbench { grid-template-rows: 30px 70px 20px minmax(0, 1fr); }
+html.is-hd .secret-card-bank { height: 70px; }
+html.is-hd .secret-card { height: 60px; padding: 5px 8px; }
+html.is-hd .secret-card code { margin-top: 3px; }
+html.is-hd .secret-slot { grid-template-rows: 22px minmax(44px, 1fr) 30px; }
+html.is-hd .secret-take { min-height: 30px; }
+html.is-hd .secret-slot-card { min-height: 0; }
+
+/* Challenge 7: leave room for the Clear button under the grid. */
+html.is-hd .crossword-grid { --crossword-cell: 36px; }
+html.is-hd .secret-note { padding: 7px 12px; }
+html.is-hd .secret-note blockquote { margin: 4px 0 6px; font-size: 20px; line-height: 1.18; }
+html.is-hd .secret-glossary { gap: 4px 5px; }
+html.is-hd .secret-glossary span { padding: 3px 7px; font-size: 12.5px; }
+html.is-hd .secret-glossary span b { font-size: 12.5px; }
+html.is-hd .secret-card-workbench { padding: 5px 10px 8px; grid-template-rows: 28px 60px 18px minmax(0, 1fr); gap: 3px; }
+html.is-hd .secret-section-heading > div > span { display: none; }
+html.is-hd .secret-workbench-actions { top: 5px; }
+html.is-hd .secret-card-bank { height: 60px; padding: 3px; }
+html.is-hd .secret-card { height: 52px; padding: 3px 8px; }
+html.is-hd .secret-card code { margin-top: 2px; }
+html.is-hd .secret-card code b { height: 25px; }
+html.is-hd .secret-slot { padding: 5px 6px; grid-template-rows: 22px minmax(38px, 1fr) 28px; gap: 3px; }
+html.is-hd .secret-take { min-height: 28px; }
+html.is-hd .secret-take b { min-width: 24px; height: 24px; font-size: 15px; }

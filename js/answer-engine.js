@@ -56,9 +56,9 @@
     }),
     7: Object.freeze({
       mode: "text",
-      pepper: "CF9GC-C07-crossword-K9-SUMMIT",
+      pepper: "CF11A-C07-crossword-K9-R4X",
       hashes: Object.freeze([
-        "a058aa72a47b7a83b2bea482c0cc7e8ef9eae72977a84090c3ca68134cbfd8b0"
+        "ceaf84d50f8e41fbb9e792cdb893332682b34574315cc67f30ed11b80a7bb206"
       ])
     }),
     8: Object.freeze({

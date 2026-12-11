@@ -2,7 +2,7 @@
   "use strict";
 
   const challengeId = 2;
-  const routeStoragePrefix = "charterhouseFreeze.v2.almatyRoute.";
+  const routeStoragePrefix = "charterhouseFreeze.v2.almatyRoute11A3.";
 
   const locations = Object.freeze([
     Object.freeze({
@@ -148,7 +148,7 @@
   }
 
   function loadState(teamId) {
-    const fallback = { route: ["abai"], verified: false };
+    const fallback = { route: [], verified: false };
 
     try {
       const raw = localStorage.getItem(keyFor(teamId));
@@ -157,11 +157,7 @@
       const parsed = JSON.parse(raw);
       const route = Array.isArray(parsed?.route)
         ? parsed.route.filter(id => byId.has(id))
-        : ["abai"];
-
-      if (!route.length || route[0] !== "abai") {
-        route.unshift("abai");
-      }
+        : [];
 
       return {
         route: route.slice(0, 20),
@@ -327,7 +323,7 @@
           </div>
 
           <p class="almaty-route-message" data-route-message role="status" aria-live="polite">
-            Abai Square is already selected as your starting point.
+            Click Abai Square to start your route.
           </p>
 
           <div class="almaty-build-note">
@@ -421,8 +417,8 @@
           : "";
       });
 
-      undoButton.disabled = state.verified || state.route.length <= 1;
-      clearButton.disabled = state.verified || state.route.length <= 1;
+      undoButton.disabled = state.verified || state.route.length < 1;
+      clearButton.disabled = state.verified || state.route.length < 1;
 
       saveState(teamId, state);
       renderPenalty();
@@ -499,7 +495,7 @@
     });
 
     undoButton.addEventListener("click", () => {
-      if (state.verified || state.route.length <= 1) return;
+      if (state.verified || state.route.length < 1) return;
 
       const removed = state.route.pop();
       message.classList.remove("is-success", "is-penalty");
@@ -511,10 +507,10 @@
     clearButton.addEventListener("click", () => {
       if (state.verified) return;
 
-      state.route = ["abai"];
+      state.route = [];
       message.classList.remove("is-success", "is-penalty");
       message.textContent =
-        "Route cleared. Abai Square remains as the starting point.";
+        "Route cleared. Click Abai Square to start again.";
       renderRoute();
     });
 
@@ -587,7 +583,7 @@
       getRoute: () => [...state.route],
       routeMatches: route => routeMatches(route),
       reset: () => {
-        state.route = ["abai"];
+        state.route = [];
         state.verified = false;
         cooldown?.clear(teamId, challengeId);
         saveState(teamId, state);
@@ -605,7 +601,7 @@
     intro:
       "Mission Control has one safe route through frozen Almaty. Follow every direction carefully — one wrong turn sends you back to the map.",
     brief:
-      "Start at Abai Square, build the complete route by clicking landmarks, then ask Mission Control to check it.",
+      "Click Abai Square first, then build the complete route by clicking landmarks, then ask Mission Control to check it.",
     submission: {
       kind: "custom",
       label: "Route check",

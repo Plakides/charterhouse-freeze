@@ -1663,3 +1663,30 @@ events or FINISH logic changed in this build.
 - All sound is synthesised in the browser (no audio files). The Sound on/off
   button in the header is remembered per browser.
 - Effects respect `prefers-reduced-motion` and can never block gameplay.
+
+
+# Build 11A2 — first names on the leaderboard
+
+- The name sent to the shared leaderboard is now the codename followed by the
+  players' first names: `Mystic Bear (Panos)` or `Mystic Bear (Alua and Iskander)`.
+- Done in `js/sync-queue.js` only; the Cloudflare Worker is unchanged. Names are
+  shortened if the whole label would pass the receiver's 80-character limit.
+- This reverses the earlier "no student names in sync events" rule: the public
+  `/leaderboard` feed now contains first names.
+- The codename shown inside the game is unchanged.
+
+
+# Build 11A3 — Almaty start, Secret Message readability, landscape crossword
+
+- Lost in Almaty: Abai Square is no longer pre-selected. The route starts
+  empty and students click Abai Square as stop 1. The correct route is unchanged.
+- Secret Message (large monitors): larger transmissions, glossary, cards and
+  "take letter" numbers. The briefing strip and the duplicate dark decoder
+  strip are hidden to make room. Puzzle logic and answer are unchanged.
+- Frozen Crossword rebuilt as an 8 × 15 landscape grid with larger cells.
+  ECOSYSTEM is replaced by the surname of the poet Abai (11 letters). The other
+  nine clues are unchanged. The A–F extraction cells moved, and because the new
+  word list has no letter S, the final six-letter word changed; its fingerprint
+  in `js/answer-engine.js` was replaced. Saved crossword letters and Almaty
+  routes from earlier builds are not carried over.
+- Service-worker cache renamed `charterhouse-freeze-static-11A3`.

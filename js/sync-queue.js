@@ -50,6 +50,37 @@
     return Math.max(0, Math.floor((Date.now() - start) / 1000));
   }
 
+  // Build 11A2: the shared leaderboard shows first names after the codename,
+  // e.g. "Mystic Bear (Panos)" or "Mystic Bear (Alua and Iskander)".
+  // The receiver stores at most 80 characters, so long names are shortened
+  // here to keep the closing bracket intact.
+  const MAX_LEADERBOARD_NAME = 80;
+
+  function leaderboardName(team) {
+    const codename = String(team.teamName || "Emergency Team").trim();
+    const names = Array.isArray(team.students)
+      ? team.students
+          .map(value => String(value || "").trim().replace(/\s+/g, " "))
+          .filter(Boolean)
+          .slice(0, 2)
+      : [];
+
+    if (!names.length) return codename;
+
+    const joiner = " and ";
+    const overhead = codename.length + 3 + (names.length - 1) * joiner.length;
+    const perName = Math.max(
+      3,
+      Math.floor((MAX_LEADERBOARD_NAME - overhead) / names.length)
+    );
+
+    const shortened = names.map(name =>
+      name.length > perName ? `${name.slice(0, perName - 1)}…` : name
+    );
+
+    return `${codename} (${shortened.join(joiner)})`.slice(0, MAX_LEADERBOARD_NAME);
+  }
+
   function buildLeaderboardSnapshot(game) {
     if (!game || !game.team) {
       throw new Error("Cannot queue sync without local game state.");
@@ -66,7 +97,7 @@
 
     return {
       teamId: String(team.teamId || ""),
-      teamName: String(team.teamName || "Emergency Team"),
+      teamName: leaderboardName(team),
       house: String(team.house || ""),
       completedCount: completed.length,
       elapsedSeconds: elapsedSeconds(team),

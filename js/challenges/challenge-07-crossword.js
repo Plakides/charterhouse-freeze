@@ -2,133 +2,134 @@
   "use strict";
 
   const challengeId = 7;
-  const ROWS = 14;
-  const COLS = 9;
-  const STORAGE_PREFIX = "charterhouseFreeze.v2.crossword.";
+  const ROWS = 8;
+  const COLS = 15;
+  const STORAGE_PREFIX = "charterhouseFreeze.v2.crossword11A3.";
 
-  const entries = Object.freeze([
+  const entries = Object.freeze(
+[
   {
     "id": "1D",
     "number": 1,
     "direction": "down",
     "row": 0,
-    "col": 6,
+    "col": 8,
     "length": 5,
     "clue": "A number with exactly two factors: 1 and itself."
   },
   {
-    "id": "2A",
+    "id": "2D",
     "number": 2,
-    "direction": "across",
+    "direction": "down",
     "row": 1,
     "col": 0,
-    "length": 7,
-    "clue": "The imaginary line around the middle of Earth at 0° latitude."
+    "length": 5,
+    "clue": "Almaty's famous high-altitude skating rink in the mountains above the city."
   },
   {
     "id": "3D",
     "number": 3,
     "direction": "down",
-    "row": 3,
-    "col": 4,
-    "length": 6,
-    "clue": "The computer number system that uses only 0 and 1."
+    "row": 1,
+    "col": 6,
+    "length": 7,
+    "clue": "The Almaty hill reached by cable car, known for city views and its TV tower."
   },
   {
     "id": "4D",
     "number": 4,
     "direction": "down",
-    "row": 4,
-    "col": 0,
-    "length": 7,
-    "clue": "The Charterhouse enrichment programme where you choose activities beyond normal lessons."
+    "row": 1,
+    "col": 11,
+    "length": 6,
+    "clue": "The computer number system that uses only 0 and 1."
   },
   {
-    "id": "5A",
+    "id": "5D",
     "number": 5,
-    "direction": "across",
-    "row": 4,
-    "col": 3,
-    "length": 5,
-    "clue": "The tiny individual unit that makes up a digital image."
+    "direction": "down",
+    "row": 1,
+    "col": 14,
+    "length": 7,
+    "clue": "The Charterhouse enrichment programme where you choose activities beyond normal lessons."
   },
   {
     "id": "6A",
     "number": 6,
     "direction": "across",
-    "row": 6,
-    "col": 3,
+    "row": 2,
+    "col": 2,
     "length": 5,
     "clue": "Our Charterhouse word for homework."
   },
   {
-    "id": "7D",
+    "id": "7A",
     "number": 7,
-    "direction": "down",
-    "row": 7,
-    "col": 2,
-    "length": 7,
-    "clue": "The Almaty hill reached by cable car, known for city views and its TV tower."
+    "direction": "across",
+    "row": 2,
+    "col": 10,
+    "length": 5,
+    "clue": "The tiny individual unit that makes up a digital image."
   },
   {
     "id": "8A",
     "number": 8,
     "direction": "across",
-    "row": 8,
+    "row": 4,
     "col": 0,
-    "length": 9,
-    "clue": "A community of living things interacting with each other and their environment."
+    "length": 7,
+    "clue": "A pure substance made from only one type of atom."
   },
   {
-    "id": "9D",
+    "id": "9A",
     "number": 9,
-    "direction": "down",
-    "row": 8,
+    "direction": "across",
+    "row": 4,
     "col": 8,
-    "length": 5,
-    "clue": "Almaty's famous high-altitude skating rink in the mountains above the city."
+    "length": 7,
+    "clue": "The imaginary line around the middle of Earth at 0° latitude."
   },
   {
     "id": "10A",
     "number": 10,
     "direction": "across",
-    "row": 13,
-    "col": 0,
-    "length": 7,
-    "clue": "A pure substance made from only one type of atom."
+    "row": 6,
+    "col": 1,
+    "length": 11,
+    "clue": "The surname of the great Kazakh poet Abai."
   }
 ].map(entry => Object.freeze(entry)));
 
   const extractionCells = Object.freeze(
-    [
+[
   {
-    "row": 8,
-    "col": 3,
+    "row": 5,
+    "col": 0,
     "label": "A"
   },
   {
-    "row": 1,
-    "col": 2,
+    "row": 3,
+    "col": 11,
     "label": "B"
+  },
+  {
+    "row": 4,
+    "col": 1,
+    "label": "C"
+  },
+  {
+    "row": 3,
+    "col": 14,
+    "label": "D"
+  },
+  {
+    "row": 2,
+    "col": 5,
+    "label": "E"
   },
   {
     "row": 3,
     "col": 6,
-    "label": "C"
-  },
-  {
-    "row": 13,
-    "col": 3,
-    "label": "D"
-  },
-  {
-    "row": 4,
-    "col": 4,
-    "label": "E"
-  },
-  {
-    "row": 10,
-    "col": 2,
     "label": "F"
   }
 ].map(item => Object.freeze(item))
@@ -742,7 +743,7 @@
     eyebrow: "CHARTERHOUSE · ALMATY · SCHOOL KNOWLEDGE",
     duration: "7–9 min",
     intro:
-      "A frozen archive lock has turned school knowledge into a crossword. Complete the connected grid, then extract the six numbered letters.",
+      "A frozen archive lock has turned school knowledge into a crossword. Complete the connected grid, then read the six lettered cells.",
     brief:
       "Solve familiar clues first and use crossing letters for the harder ones. The grid gives no automatic right-or-wrong feedback.",
     submission: {

@@ -1,6 +1,6 @@
-const BUILD = "11A1";
+const BUILD = "11A3";
 const CACHE_PREFIX = "charterhouse-freeze-static-";
-const CACHE_NAME = "charterhouse-freeze-static-11A1";
+const CACHE_NAME = "charterhouse-freeze-static-11A3";
 const PRECACHE_URLS = [
   "./",
   "./assets/branding/baden-powell.png",
